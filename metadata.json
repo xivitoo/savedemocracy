@@ -1,0 +1,6 @@
+{
+  "name": "Save Democracy by XivIoT",
+  "description": "Juego de estrategia política en tiempo real e inteligencia geopolítica offline en dos actos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Save Democracy by XivIoT</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        var l = window.location;
+        var base = l.pathname.indexOf('/savedemocracy') === 0 ? '/savedemocracy/' : '/';
+        var target = base + (l.search || '') + (l.hash || '');
+        if (l.pathname !== base) {
+          sessionStorage.setItem('sd_redirect_path', l.pathname + l.search + l.hash);
+          l.replace(target);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirigiendo a <a href="./">Save Democracy by XivIoT</a>...</p>
+  </body>
+</html>

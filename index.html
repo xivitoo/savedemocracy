@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="content-language" content="es-ES" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Save Democracy by XivIoT – Juego de Estrategia Política</title>
+    <meta
+      name="description"
+      content="Estrategia política en tiempo real en dos actos: conquista el parlamento nacional con reparto D'Hondt y expande tu bloque por el mundo. PWA offline."
+    />
+    <meta
+      name="keywords"
+      content="juego estrategia política, simulador electoral, D'Hondt, geopolítica, Save Democracy, XivIoT, PWA offline"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SaveDemoc" />
+
+    <!-- Canonical, Hreflang & Sitemap -->
+    <link rel="canonical" href="https://xiviot.com/savedemocracy/" />
+    <link rel="alternate" hreflang="es-ES" href="https://xiviot.com/savedemocracy/" />
+    <link rel="alternate" hreflang="es" href="https://xiviot.com/savedemocracy/" />
+    <link rel="alternate" hreflang="x-default" href="https://xiviot.com/savedemocracy/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://xiviot.com/savedemocracy/sitemap.xml" />
+
+    <!-- PWA & Icons (relative paths for subpath deployment) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Save Democracy by XivIoT" />
+    <meta property="og:url" content="https://xiviot.com/savedemocracy/" />
+    <meta property="og:title" content="Save Democracy by XivIoT – Juego de Estrategia Política" />
+    <meta
+      property="og:description"
+      content="Estrategia política en tiempo real en dos actos: conquista el parlamento nacional con reparto D'Hondt y expande tu bloque por el mundo. PWA offline."
+    />
+    <meta property="og:image" content="https://xiviot.com/savedemocracy/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo táctico de Save Democracy by XivIoT" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content="xiviot.com" />
+    <meta name="twitter:url" content="https://xiviot.com/savedemocracy/" />
+    <meta name="twitter:title" content="Save Democracy by XivIoT – Juego de Estrategia Política" />
+    <meta
+      name="twitter:description"
+      content="Estrategia política en tiempo real en dos actos: conquista el parlamento nacional y lidera la hegemonía global."
+    />
+    <meta name="twitter:image" content="https://xiviot.com/savedemocracy/og-card.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data JSON-LD (@graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://xiviot.com/#organization",
+            "name": "XivIoT",
+            "url": "https://xiviot.com/",
+            "sameAs": [
+              "https://xiviot.com/",
+              "https://ko-fi.com/U1D02BMLEE"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://xiviot.com/savedemocracy/#website",
+            "url": "https://xiviot.com/savedemocracy/",
+            "name": "Save Democracy by XivIoT",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "https://xiviot.com/#organization"
+            }
+          },
+          {
+            "@type": ["WebApplication", "VideoGame"],
+            "@id": "https://xiviot.com/savedemocracy/#app",
+            "name": "Save Democracy by XivIoT",
+            "url": "https://xiviot.com/savedemocracy/",
+            "description": "Juego de estrategia política en tiempo real en navegador con campaña en dos actos, sistema electoral D'Hondt, gestión de cloacas e inteligencia rival.",
+            "genre": ["Strategy", "Political Simulation"],
+            "gamePlatform": "Web Browser",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "All",
+            "inLanguage": "es-ES",
+            "isAccessibleForFree": true,
+            "image": "https://xiviot.com/savedemocracy/og-card.jpg",
+            "author": {
+              "@id": "https://xiviot.com/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "Campaña nacional en España, Argentina y México con reparto D'Hondt",
+              "Acto II de hegemonía geopolítica en 20 bloques mundiales",
+              "Árbol político de 45+ nodos con exclusiones ideológicas",
+              "Motor de eventos dinámicos, operaciones encubiertas y Modo Clandestinidad",
+              "Instalable como PWA con funcionamiento 100% offline"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://xiviot.com/savedemocracy/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Suite de aplicaciones by XivIoT",
+                "item": "https://xiviot.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Save Democracy by XivIoT",
+                "item": "https://xiviot.com/savedemocracy/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://xiviot.com/savedemocracy/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo se juega a Save Democracy by XivIoT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eliges un país (España, Argentina o México), diseñas tu partido y tu Ciudad Cero, gestionas Capital Político, Cohesión Interna, Alerta Institucional y Sospecha Legal mientras conquistas escaños en tiempo real y desbloqueas el Acto II global."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿En qué consisten los dos actos de la campaña?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "En el Acto I compites en elecciones nacionales con cálculo D'Hondt frente a partidos reales. Tras ganar y refundar el Estado como Partido Total, el Acto II abre el mapa mundial con 20 bloques geopolíticos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Funciona sin conexión a internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Save Democracy by XivIoT es una Progressive Web App (PWA) que guarda partidas localmente y puede instalarse para jugar completamente offline."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Pre-paint theme initialization -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sd_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-neutral-50 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100 antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-950">
+    <div id="root">
+      <!-- Fallback semántico indexable previo a la hidratación de React -->
+      <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;">
+        <nav aria-label="Navegación principal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:1px solid #e5e5e5;padding-bottom:16px;">
+          <a href="https://xiviot.com/" style="color:inherit;text-decoration:none;font-weight:600;padding:8px 12px;border:1px solid #d4d4d4;border-radius:8px;display:inline-flex;align-items:center;min-height:44px;">← Volver a la Suite</a>
+          <a href="https://ko-fi.com/U1D02BMLEE" target="_blank" rel="noopener noreferrer" style="color:#ffffff;background:#171717;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;min-height:44px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
+            Donación
+          </a>
+        </nav>
+        <header style="margin-bottom:24px;">
+          <h1 style="font-size:2rem;font-weight:700;margin:0 0 12px;">Save Democracy by XivIoT</h1>
+          <p style="margin:0;opacity:0.85;">Simulador táctico de estrategia política en tiempo real. Conquista el parlamento nacional mediante distancia ideológica y reparto D'Hondt, gestiona crisis y cloacas, y lidera la expansión global en dos actos.</p>
+        </header>
+        <section style="margin-bottom:24px;">
+          <h2 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Guía rápida de campaña</h2>
+          <ul>
+            <li><strong>Acto I (Conquista Nacional):</strong> Compite en España, Argentina o México eligiendo tu Ciudad Cero y desplazando tu vector ideológico para captar votantes sin perder cohesión interna.</li>
+            <li><strong>Refundación (Partido Total):</strong> Alcanza la mayoría parlamentaria y define tu Doctrina Global y tu régimen frente a la oposición.</li>
+            <li><strong>Acto II (Hegemonía Mundial):</strong> Expande tu influencia por 20 bloques geopolíticos antes de que la Coalición Supranacional alcance el 100%.</li>
+          </ul>
+        </section>
+        <section>
+          <h2 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Preguntas frecuentes</h2>
+          <dl>
+            <dt style="font-weight:600;">¿Funciona sin conexión a internet?</dt>
+            <dd style="margin:0 0 12px;">Sí, es una PWA instalable con guardado automático en navegador y exportación/importación en JSON.</dd>
+            <dt style="font-weight:600;">¿Qué son las cloacas y el Modo Clandestinidad?</dt>
+            <dd style="margin:0;">Las acciones ilegales aceleran tu campaña pero elevan la Sospecha Legal; si estalla una macrocausa judicial, puedes activar la Marca Blanca para sobrevivir.</dd>
+          </dl>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
