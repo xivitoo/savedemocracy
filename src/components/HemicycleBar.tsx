@@ -85,7 +85,7 @@ export const HemicycleBar: React.FC<HemicycleBarProps> = ({ state }) => {
         <div>
           <div className="flex items-center justify-between mb-1">
             <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-              Hegemonía Global (Meta 75% o 15/20)
+              Hegemonía Global (Meta 80% o 17/20)
             </span>
             <span className="font-mono tabular-nums font-semibold">
               {globalInf.toFixed(1)}% · {controlledBlocs}/20
@@ -94,7 +94,7 @@ export const HemicycleBar: React.FC<HemicycleBarProps> = ({ state }) => {
           <div className="h-2.5 w-full rounded-md bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
             <div
               className="h-full bg-neutral-950 dark:bg-neutral-100 transition-all duration-200"
-              style={{ width: `${Math.min(100, (globalInf / 75) * 100)}%` }}
+              style={{ width: `${Math.min(100, (globalInf / 80) * 100)}%` }}
             />
           </div>
         </div>

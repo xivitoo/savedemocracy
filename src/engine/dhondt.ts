@@ -1,7 +1,9 @@
 import { PoliticalParty, Region, SeatAllocation } from '../types/game';
+import { clamp } from './ideologyMath';
 
 /**
- * Reparto proporcional D'Hondt por circunscripciones regionales con umbral electoral.
+ * Reparto proporcional D'Hondt por circunscripciones regionales con umbral electoral,
+ * afinidades territoriales reales y suelos competitivos para la oposición.
  */
 export function calculateDhondtSeats(
   parties: PoliticalParty[],
@@ -21,50 +23,57 @@ export function calculateDhondtSeats(
 
   for (const region of regions) {
     const regionVotes: Array<{ id: string; votes: number }> = [];
-    const regionalPlayerShare = Math.min(
-      85,
-      Math.max(0.5, nationalPlayerShare * 0.55 + region.playerSupport * 0.45)
-    );
-    const remainingPool = Math.max(1, 100 - regionalPlayerShare);
-    const rivalTotal =
-      activeParties
-        .filter((p) => p.id !== playerPartyId)
-        .reduce((s, p) => s + p.voteShare, 0) || 1;
+    // Couple regional vote realistically to national valid vote + local campaign support
+    const blendedRegional = nationalPlayerShare * 0.78 + region.playerSupport * 0.22;
+    const regionalMax = Math.min(64, nationalPlayerShare * 1.32 + 5);
+    const regionalPlayerShare = clamp(blendedRegional, 0.5, regionalMax);
+    const remainingPool = Math.max(18, 100 - regionalPlayerShare);
 
+    // Compute regional ideological affinity multipliers for rival parties so major & regional blocs stay competitive
+    const rivalRawWeights: Array<{ party: PoliticalParty; weight: number }> = [];
     for (const p of activeParties) {
-      let regionalPct: number;
-      if (p.id === playerPartyId) {
-        regionalPct = regionalPlayerShare;
-      } else {
-        // Regional parties (e.g. ERC/Junts/PNV/Bildu in Spain) keep slight geographic concentration
-        const isCatalan = p.id === 'erc' || p.id === 'junts';
-        const isBasque = p.id === 'pnv' || p.id === 'bildu';
-        let geoBoost = 1;
-        if (isCatalan) geoBoost = region.id === 'cataluna' ? 6.5 : 0.08;
-        if (isBasque) geoBoost = region.id === 'pais_vasco' || region.id === 'navarra' ? 7.5 : 0.08;
-        regionalPct = (p.voteShare / rivalTotal) * remainingPool * geoBoost;
-      }
+      if (p.id === playerPartyId) continue;
 
+      const isCatalan = p.id === 'erc' || p.id === 'junts';
+      const isBasque = p.id === 'pnv' || p.id === 'bildu';
+      let geoBoost = 1;
+      if (isCatalan) geoBoost = region.id === 'cataluna' ? 6.5 : 0.08;
+      if (isBasque) geoBoost = region.id === 'pais_vasco' || region.id === 'navarra' ? 7.5 : 0.08;
+
+      // Natural urban/economic/sovereignty regional stronghold modulation
+      const urbBias =
+        region.urbanization >= 0.78
+          ? 1 + (-(p.ideology.social ?? 0) * 0.0018)
+          : 1 + ((p.ideology.social ?? 0) * 0.0018) + ((p.ideology.sovereignty ?? 0) * 0.0012);
+      const econBias =
+        region.economicHealth >= 75
+          ? 1 + ((p.ideology.economic ?? 0) * 0.0015)
+          : 1 + (-(p.ideology.economic ?? 0) * 0.0015);
+
+      const weight = Math.max(0.1, p.voteShare * geoBoost * clamp(urbBias * econBias, 0.72, 1.35));
+      rivalRawWeights.push({ party: p, weight });
+    }
+
+    const totalRivalWeight = rivalRawWeights.reduce((s, r) => s + r.weight, 0) || 1;
+
+    if (regionalPlayerShare >= electoralThreshold) {
+      regionVotes.push({ id: playerPartyId, votes: regionalPlayerShare });
+    }
+
+    for (const item of rivalRawWeights) {
+      const regionalPct = (item.weight / totalRivalWeight) * remainingPool;
       if (regionalPct >= electoralThreshold) {
-        regionVotes.push({ id: p.id, votes: regionalPct });
+        regionVotes.push({ id: item.party.id, votes: regionalPct });
       }
     }
 
     if (regionVotes.length === 0) continue;
 
     // D'Hondt quotient loop for region.seats
+    const regionCountMap: Record<string, number> = {};
     for (let s = 0; s < region.seats; s++) {
       let bestId = regionVotes[0].id;
       let bestQuotient = -1;
-      for (const rv of regionVotes) {
-        const allocatedInRegion = regionVotes.reduce(
-          (acc) => acc,
-          0
-        );
-        void allocatedInRegion;
-      }
-      // Track per-region seat count cleanly
-      const regionCountMap = regionSeatCache.get(region.id) ?? {};
       for (const rv of regionVotes) {
         const already = regionCountMap[rv.id] ?? 0;
         const q = rv.votes / (already + 1);
@@ -74,10 +83,8 @@ export function calculateDhondtSeats(
         }
       }
       regionCountMap[bestId] = (regionCountMap[bestId] ?? 0) + 1;
-      regionSeatCache.set(region.id, regionCountMap);
       seatTotals[bestId] = (seatTotals[bestId] ?? 0) + 1;
     }
-    regionSeatCache.delete(region.id);
   }
 
   return activeParties
@@ -92,5 +99,3 @@ export function calculateDhondtSeats(
     }))
     .sort((a, b) => b.seats - a.seats || b.voteShare - a.voteShare);
 }
-
-const regionSeatCache = new Map<string, Record<string, number>>();

@@ -26,6 +26,7 @@ import {
 import {
   applyVoteDelta,
   clamp,
+  evaluateIdeologyShiftImpact,
   normalizePartyVotes,
   shiftIdeologyVector,
 } from './ideologyMath';
@@ -358,6 +359,7 @@ export function stepGameTick(
   }
   if (missedCount > 0) {
     state.bubbles = activeBubbles;
+    state.alert = clamp(state.alert + missedCount * 1.1, 0, 100);
     state.stats = {
       ...state.stats,
       totalBubblesMissed: state.stats.totalBubblesMissed + missedCount,
@@ -399,18 +401,32 @@ export function stepGameTick(
   // 2. Act I vs Act II Simulation
   if (state.act === 1) {
     const capitalBonus = state.regions.some((r) => r.isCapital && r.playerSupport > 12)
-      ? 1.25
+      ? 1.18
       : 1.0;
-    const clandestinePenalty = state.clandestine.active ? 0.55 : 1.0;
+    const clandestinePenalty = state.clandestine.active ? 0.5 : 1.0;
+    const cordonDrag = state.cordonSanitaireActive ? 0.74 : 1.0;
 
-    // Inertia decay vs active growth
-    const activeNodesBonus = state.unlockedTechIds.length * 0.03;
-    const inertiaDecay = 0.14;
-    const netGrowth =
-      (0.22 * mods.spreadRate * capitalBonus * shadowbanMultiplier * lawfarePenalty * clandestinePenalty +
-        activeNodesBonus -
-        inertiaDecay) *
-      (state.cohesion < 40 ? 0.75 : 1.0);
+    // Realistic S-curve: early discovery momentum vs steep incumbency ceiling & suspicion leak
+    const activeNodesBonus = Math.min(0.26, state.unlockedTechIds.length * 0.017);
+    const rawDrive =
+      (0.19 * mods.spreadRate * capitalBonus + activeNodesBonus) *
+      shadowbanMultiplier *
+      lawfarePenalty *
+      clandestinePenalty *
+      cordonDrag *
+      (state.cohesion < 40 ? 0.65 : 1.0);
+    const inertiaDecay = 0.13;
+    const incumbencyGravity =
+      Math.max(0, playerVote - 12) * 0.006 +
+      Math.max(0, playerVote - 26) * 0.01 +
+      Math.max(0, playerVote - 38) * 0.018;
+    const suspicionLeak = state.suspicion >= 55 ? (state.suspicion - 50) * 0.004 : 0;
+
+    const netGrowth = clamp(
+      rawDrive - inertiaDecay - incumbencyGravity - suspicionLeak,
+      -0.36,
+      0.34
+    );
 
     state.parties = applyVoteDelta(
       state.parties,
@@ -426,27 +442,58 @@ export function stepGameTick(
       state.stats = { ...state.stats, peakVoteShare: updatedVote };
     }
 
-    // Regional diffusion across neighbors
+    // Regional diffusion across neighbors with lawfare, censorship, revolt and realistic 72% cap
     const prevSupportMap = new Map(state.regions.map((r) => [r.id, r.playerSupport]));
     state.regions = state.regions.map((r) => {
       const underLawfare = (r.lawfareUntilDay ?? 0) >= state.day;
+      const underCensorship = (r.censoredUntilDay ?? 0) >= state.day;
+      const revolt = r.revoltLevel ?? 0;
+      const cooledRevolt = revolt > 0 ? Math.max(0, Number((revolt - 0.65).toFixed(1))) : 0;
+
       if (underLawfare) {
-        return { ...r, playerSupport: clamp(r.playerSupport - 0.1, 0, 95) };
+        return {
+          ...r,
+          revoltLevel: cooledRevolt,
+          playerSupport: clamp(r.playerSupport - 0.18, 0.5, 72),
+        };
       }
+      if (underCensorship) {
+        return {
+          ...r,
+          revoltLevel: cooledRevolt,
+          playerSupport: clamp(r.playerSupport - 0.11, 0.5, 72),
+        };
+      }
+      if (revolt >= 35) {
+        return {
+          ...r,
+          revoltLevel: cooledRevolt,
+          playerSupport: clamp(r.playerSupport - 0.14, 0.5, 72),
+        };
+      }
+
       const neighborBoost = (r.neighbors ?? []).reduce(
-        (acc, nId) => acc + ((prevSupportMap.get(nId) ?? 0) > 16 ? 0.08 : 0),
+        (acc, nId) => acc + ((prevSupportMap.get(nId) ?? 0) > 22 ? 0.05 : 0),
         0
       );
+      const localCeiling = clamp(updatedVote * 1.18 + 6, 4, 66);
+      const ceilingPull =
+        r.playerSupport > localCeiling
+          ? Math.max(-0.45, (localCeiling - r.playerSupport) * 0.06)
+          : 0;
       const localRate =
-        (0.16 * mods.spreadRate * (0.65 + r.urbanization * 0.65) + neighborBoost) *
+        (0.1 * mods.spreadRate * (0.65 + r.urbanization * 0.6) + neighborBoost) *
         shadowbanMultiplier *
-        clandestinePenalty;
-      const delta = netGrowth >= 0 ? localRate : -0.1;
+        clandestinePenalty *
+        cordonDrag;
+      const delta = (netGrowth >= 0 ? Math.min(localRate, Math.max(0.03, netGrowth * 1.15)) : netGrowth * 0.85) + ceilingPull;
+
       return {
         ...r,
-        playerSupport: clamp(r.playerSupport + delta, 0.5, 95),
+        revoltLevel: cooledRevolt,
+        playerSupport: clamp(r.playerSupport + delta, 0.5, 66),
         alertLevel: clamp(
-          r.alertLevel + (state.alert > 55 ? 0.15 : -0.05),
+          r.alertLevel + (state.alert > 55 ? 0.16 : -0.05),
           0,
           100
         ),
@@ -545,11 +592,19 @@ export function stepGameTick(
         0,
         ...state.seatAllocation.filter((s) => !s.isPlayer).map((s) => s.seats)
       );
-      const hasMajority = playerSeats >= state.majoritySeats;
-      const has42Plurality =
-        updatedVote >= 42 && playerSeats >= topRivalSeats && !state.clandestine.active;
+      const hasMajority =
+        playerSeats >= state.majoritySeats &&
+        !state.clandestine.active &&
+        state.cohesion >= 30;
+      const hasStrongPlurality =
+        !state.cordonSanitaireActive &&
+        !state.clandestine.active &&
+        updatedVote >= 45 &&
+        playerSeats >= Math.ceil(state.majoritySeats * 0.94) &&
+        playerSeats - topRivalSeats >= Math.ceil(state.totalSeats * 0.08) &&
+        state.cohesion >= 35;
 
-      if (hasMajority || has42Plurality) {
+      if (hasMajority || hasStrongPlurality) {
         state.screen = 'TRANSITION_ACT2';
         state.speed = 0;
         sideEffects.sound = 'victory';
@@ -567,23 +622,20 @@ export function stepGameTick(
         return { state, sideEffects };
       }
 
-      // Check political bankruptcy on final cycle
+      // On final electoral cycle, failing to secure majority/strong plurality ends the campaign
       if (state.electionCycleIndex >= state.maxElectionCycles) {
-        if (updatedVote < state.electoralThreshold && state.politicalCapital < 15) {
-          state.screen = 'GAME_OVER';
-          state.gameOverReason = 'POLITICAL_BANKRUPTCY';
-          state.speed = 0;
-          sideEffects.sound = 'crisis';
-          return { state, sideEffects };
-        }
-        // Extra final cycle if still competitive, else defeat
-        if (updatedVote < 18 && state.politicalCapital < 20) {
-          state.screen = 'GAME_OVER';
-          state.gameOverReason = 'POLITICAL_BANKRUPTCY';
-          state.speed = 0;
-          sideEffects.sound = 'crisis';
-          return { state, sideEffects };
-        }
+        state.screen = 'GAME_OVER';
+        state.gameOverReason = 'POLITICAL_BANKRUPTCY';
+        state.speed = 0;
+        sideEffects.sound = 'crisis';
+        return { state, sideEffects };
+      }
+
+      if (
+        state.electionCycleIndex >= 2 &&
+        playerSeats < Math.ceil(state.majoritySeats * 0.45)
+      ) {
+        state.cohesion = clamp(state.cohesion - 6, 0, 100);
       }
 
       state.electionCycleIndex += 1;
@@ -592,7 +644,7 @@ export function stepGameTick(
         {
           id: `news_elec_${state.day}`,
           day: state.day,
-          text: `Recuento en ${state.parliamentName}: ${updatedPlayer?.shortName ?? 'Partido'} alcanza ${playerSeats} escaños`,
+          text: `Recuento en ${state.parliamentName}: ${updatedPlayer?.shortName ?? 'Partido'} logra ${playerSeats} escaños (${topRivalSeats} el #1 rival)`,
           severity: 'info' as const,
         },
         ...state.newsTicker,
@@ -603,19 +655,19 @@ export function stepGameTick(
           day: state.day,
           act: 1 as const,
           title: `Ciclo Electoral #${state.stats.electionsHeld}`,
-          detail: `Resultado: ${playerSeats}/${state.totalSeats} escaños (${updatedVote.toFixed(1)}%). Se abre nuevo ciclo hacia mayoría (${state.majoritySeats}).`,
+          detail: `Resultado: ${playerSeats}/${state.totalSeats} escaños (${updatedVote.toFixed(1)}%). Insuficiente para mayoría (${state.majoritySeats}); la oposición mantiene ${state.totalSeats - playerSeats} escaños.`,
           kind: 'election' as const,
         },
         ...state.logs,
       ].slice(0, 80);
     }
   } else {
-    // ACT II: World Blocs Expansion & HQ Management + Global Cure
+    // ACT II: World Blocs Expansion & HQ Management + Global Cure + Democratic Coalition AI
     const doctrineSpreadMult =
       state.doctrine === 'populist_bloc'
-        ? 1.2
+        ? 1.18
         : state.doctrine === 'ecosocial_vanguard'
-          ? 1.12
+          ? 1.1
           : 1.0;
     const doctrineCureSlow =
       state.doctrine === 'sovereign_front' ? 0.14 : 0;
@@ -628,45 +680,77 @@ export function stepGameTick(
       if (bloc.isHQ) {
         return {
           ...bloc,
-          playerInfluence: clamp(state.hqStability * 0.95 + 5, 50, 100),
+          playerInfluence: clamp(state.hqStability * 0.95 + 5, 45, 100),
           isControlled: state.hqStability >= 35,
         };
       }
       const affinityBoost = bloc.affinities.reduce((sum, affId) => {
         const affInf = prevInfMap.get(affId) ?? 0;
-        return sum + (affInf >= 50 ? 0.24 : affInf >= 20 ? 0.08 : 0);
+        return sum + (affInf >= 65 ? 0.14 : affInf >= 35 ? 0.04 : 0);
       }, 0);
 
-      const stabilityDrag = bloc.democraticStability * 0.0022;
+      const stabilityDrag = bloc.democraticStability * 0.0042;
+      const revoltDrag = bloc.revoltLevel >= 35 ? 0.16 : 0;
+      const cooledRevolt =
+        bloc.revoltLevel > 0 ? Math.max(0, Number((bloc.revoltLevel - 0.55).toFixed(1))) : 0;
       const activeDrive =
-        (0.18 + mods.globalSpreadBonus * 0.48) *
+        (0.068 + mods.globalSpreadBonus * 0.34) *
         doctrineSpreadMult *
         shadowbanMultiplier *
         lawfarePenalty;
 
-      const delta = activeDrive + affinityBoost - stabilityDrag;
+      const delta = activeDrive + affinityBoost - stabilityDrag - revoltDrag;
       const nextInf = clamp(bloc.playerInfluence + delta, 0, 100);
       return {
         ...bloc,
+        revoltLevel: cooledRevolt,
         playerInfluence: Number(nextInf.toFixed(2)),
         isControlled: nextInf >= 60,
-        alertLevel: clamp(bloc.alertLevel + (nextInf > 35 ? 0.12 : 0), 0, 100),
+        alertLevel: clamp(bloc.alertLevel + (nextInf > 35 ? 0.14 : -0.04), 0, 100),
       };
     });
 
     // HQ Stability decay vs tech support
     const regimeHqDrift =
       state.regimeChoice === 'ban_opposition'
-        ? -0.22
+        ? -0.28
         : state.regimeChoice === 'absorb_defeated'
-          ? -0.15
-          : -0.09;
-    const alertHqDrain = state.alert >= 65 ? -0.25 : 0;
+          ? -0.2
+          : -0.13;
+    const alertHqDrain = state.alert >= 65 ? -0.32 : 0;
     state.hqStability = clamp(
       state.hqStability + regimeHqDrift + alertHqDrain + mods.hqStabilityPerDay,
       0,
       100
     );
+
+    // Active Coalition AI in Act II
+    const act2Ai = evaluateOppositionAi(state);
+    state = act2Ai.state;
+    if (act2Ai.newsHeadline) {
+      state.newsTicker = [
+        {
+          id: `news_ai2_${state.day}`,
+          day: state.day,
+          text: act2Ai.newsHeadline,
+          severity: 'warning' as const,
+        },
+        ...state.newsTicker,
+      ].slice(0, 14);
+    }
+    if (act2Ai.logTitle && act2Ai.logDetail) {
+      state.logs = [
+        {
+          id: `log_ai2_${state.day}`,
+          day: state.day,
+          act: 2 as const,
+          title: act2Ai.logTitle,
+          detail: act2Ai.logDetail,
+          kind: 'ai' as const,
+        },
+        ...state.logs,
+      ].slice(0, 80);
+    }
 
     if (state.hqStability <= 0) {
       state.screen = 'GAME_OVER';
@@ -680,10 +764,10 @@ export function stepGameTick(
     const globalInf = calculateGlobalInfluence(state);
     const controlledCount = state.worldBlocs.filter((b) => b.isControlled).length;
     const cureBase =
-      0.16 +
-      (globalInf / 100) * 0.22 +
-      (hasStateEmergency ? 0.35 : state.alert >= 65 ? 0.14 : 0);
-    const cureFactor = Math.max(0.2, 1 - mods.cureSlowdown - doctrineCureSlow);
+      0.41 +
+      (globalInf / 100) * 0.38 +
+      (hasStateEmergency ? 0.38 : state.alert >= 65 ? 0.18 : 0);
+    const cureFactor = Math.max(0.28, 1 - mods.cureSlowdown - doctrineCureSlow);
     state.globalCureProgress = clamp(
       Number((state.globalCureProgress + cureBase * cureFactor).toFixed(2)),
       0,
@@ -698,7 +782,7 @@ export function stepGameTick(
       return { state, sideEffects };
     }
 
-    if (globalInf >= 75 || controlledCount >= 15) {
+    if (globalInf >= 80 || (controlledCount >= 17 && globalInf >= 72)) {
       state.screen = 'VICTORY';
       state.speed = 0;
       sideEffects.sound = 'victory';
@@ -968,13 +1052,13 @@ export function collectMapBubble(state: GameState, bubbleId: string): GameState 
     next.parties = applyVoteDelta(
       next.parties,
       next.playerPartyId,
-      bubble.voteReward,
-      0.04,
+      bubble.voteReward * 0.78,
+      0.03,
       next.cordonSanitaireActive
     );
     next.regions = next.regions.map((r) =>
       r.id === bubble.targetId
-        ? { ...r, playerSupport: clamp(r.playerSupport + bubble.voteReward * 2.2, 0, 95) }
+        ? { ...r, playerSupport: clamp(r.playerSupport + bubble.voteReward * 1.9, 0.5, 72) }
         : r
     );
     next.seatAllocation = calculateDhondtSeats(
@@ -986,7 +1070,7 @@ export function collectMapBubble(state: GameState, bubbleId: string): GameState 
   } else {
     next.worldBlocs = next.worldBlocs.map((b) =>
       b.id === bubble.targetId
-        ? { ...b, playerInfluence: clamp(b.playerInfluence + bubble.voteReward * 3.5, 0, 100) }
+        ? { ...b, playerInfluence: clamp(b.playerInfluence + bubble.voteReward * 3.0, 0, 100) }
         : b
     );
   }
@@ -1023,12 +1107,21 @@ export function unlockTechNode(state: GameState, nodeId: string): GameState {
   const check = canUnlockTechNode(state, node);
   if (!check.ok) return state;
 
+  const playerBefore = state.parties.find((p) => p.id === state.playerPartyId);
+  const coherence =
+    playerBefore && node.ideologyShift
+      ? evaluateIdeologyShiftImpact(playerBefore.ideology, node.ideologyShift)
+      : null;
+
+  const extraCohesion = coherence?.verdict === 'contradiction' ? coherence.cohesionDelta : 0;
+  const extraAlert = coherence?.verdict === 'contradiction' ? coherence.alertDelta : 0;
+
   let next: GameState = {
     ...state,
     politicalCapital: Number((state.politicalCapital - node.cost).toFixed(2)),
     unlockedTechIds: [...state.unlockedTechIds, node.id],
-    cohesion: clamp(state.cohesion + (node.effects.cohesionDelta ?? 0), 0, 100),
-    alert: clamp(state.alert + (node.effects.alertDelta ?? 0), 0, 100),
+    cohesion: clamp(state.cohesion + (node.effects.cohesionDelta ?? 0) + extraCohesion, 0, 100),
+    alert: clamp(state.alert + (node.effects.alertDelta ?? 0) + extraAlert, 0, 100),
     suspicion: clamp(state.suspicion + node.suspicionGain, 0, 100),
     parties: state.parties.map((p) =>
       p.id === state.playerPartyId
@@ -1045,7 +1138,10 @@ export function unlockTechNode(state: GameState, nodeId: string): GameState {
         day: state.day,
         act: state.act,
         title: `Nodo activado: ${node.name}`,
-        detail: node.description,
+        detail:
+          coherence?.verdict === 'contradiction'
+            ? `${node.description} (Fricción interna por giro en ${coherence.contradictionAxes.join('/')}: ${extraCohesion}% Cohesión)`
+            : node.description,
         kind: 'tech' as const,
       },
       ...state.logs,
@@ -1292,7 +1388,7 @@ export function transitionToAct2(
         day: state.day,
         act: 2 as const,
         title: `Acto II: Partido Total (${cleanTotalName})`,
-        detail: `${state.countryName} queda establecido como Cuartel General (HQ). Alcanza el 75% de influencia mundial o 15 bloques antes de que La Cura Democrática llegue al 100%.`,
+        detail: `${state.countryName} queda establecido como Cuartel General (HQ). Alcanza el 80% de influencia mundial o 17 bloques antes de que La Cura Democrática llegue al 100%.`,
         kind: 'election' as const,
       },
       ...state.logs,

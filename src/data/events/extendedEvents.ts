@@ -18,9 +18,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'housing_public_park',
         label: 'Construir parque público masivo y topar rentas',
-        summary: '+2.4% voto · Eje Económico -10 · Eje Social -6 · +5 Alerta',
+        summary: '+1.7% voto · Eje Económico -10 · Eje Social -6 · +5 Alerta',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           alertDelta: 5,
           ideologyShift: { economic: -10, social: -6 },
         },
@@ -28,19 +28,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'housing_deregulate_land',
         label: 'Liberalizar suelo y bajar impuestos a promotores',
-        summary: '+14 CP · +1.8% voto · Eje Económico +12 · Ecología -8',
+        summary: '+14 CP · +1.3% voto · Eje Económico +12 · Ecología -8',
         effects: {
           cpDelta: 14,
-          voteDelta: 1.8,
+          voteDelta: 1.3,
           ideologyShift: { economic: 12, ecology: -8 },
         },
       },
       {
         id: 'housing_green_coops',
         label: 'Impulsar cooperativas verdes y rehabilitación energética',
-        summary: '+2.0% voto · +6% Cohesión · Ecología +14',
+        summary: '+1.4% voto · +6% Cohesión · Ecología +14',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           cohesionDelta: 6,
           ideologyShift: { ecology: 14, institutional: -6 },
         },
@@ -48,9 +48,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'housing_local_residents',
         label: 'Priorizar empadronados y limitar fondos extranjeros',
-        summary: '+2.2% voto · Soberanía +12 · +4 Alerta',
+        summary: '+1.6% voto · Soberanía +12 · +4 Alerta',
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           alertDelta: 4,
           ideologyShift: { sovereignty: 12, social: 6 },
         },
@@ -71,39 +71,39 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'ai_tax_robots',
         label: 'Tasa a la automatización para financiar recualificación',
-        summary: '+2.3% voto · Economía -8 · Tecnología -10',
+        summary: '+1.7% voto · Economía -8 · Tecnología -10',
         effects: {
-          voteDelta: 2.3,
+          voteDelta: 1.7,
           ideologyShift: { economic: -8, technology: -10 },
         },
       },
       {
         id: 'ai_sovereign_accel',
         label: 'Acelerar desregulación y centros de datos propios',
-        summary: '+16 CP · +1.6% voto · Tecnología +16 · Ecología -8',
+        summary: '+16 CP · +1.2% voto · Tecnología +16 · Ecología -8',
         effects: {
           cpDelta: 16,
-          voteDelta: 1.6,
+          voteDelta: 1.2,
           ideologyShift: { technology: 16, ecology: -8 },
         },
       },
       {
         id: 'ai_public_audits',
         label: 'Exigir auditoría algorítmica e institucional',
-        summary: '-6 Alerta · +1.5% voto · Institucional +12 · Tecnología +6',
+        summary: '-6 Alerta · +1.1% voto · Institucional +12 · Tecnología +6',
         effects: {
           alertDelta: -6,
-          voteDelta: 1.5,
+          voteDelta: 1.1,
           ideologyShift: { institutional: 12, technology: 6 },
         },
       },
       {
         id: 'ai_human_shield',
         label: 'Defender cláusulas obligatorias de empleo humano',
-        summary: '+8% Cohesión · +1.9% voto · Tecnología -14',
+        summary: '+8% Cohesión · +1.4% voto · Tecnología -14',
         effects: {
           cohesionDelta: 8,
-          voteDelta: 1.9,
+          voteDelta: 1.4,
           ideologyShift: { technology: -14 },
         },
       },
@@ -123,9 +123,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'tractor_embrace',
         label: 'Unirse a la protesta contra la burocracia verde',
-        summary: '+2.6% voto rural · Ecología -14 · Soberanía +10 · +6 Alerta',
+        summary: '+1.9% voto rural · Ecología -14 · Soberanía +10 · +6 Alerta',
         effects: {
-          voteDelta: 2.6,
+          voteDelta: 1.9,
           alertDelta: 6,
           ideologyShift: { ecology: -14, sovereignty: 10 },
         },
@@ -133,10 +133,10 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'tractor_green_transition',
         label: 'Ofrecer primas directas por transición agroecológica',
-        summary: '-12 CP · +2.1% voto · Ecología +12 · -4 Alerta',
+        summary: '-12 CP · +1.5% voto · Ecología +12 · -4 Alerta',
         costCp: 12,
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           alertDelta: -4,
           ideologyShift: { ecology: 12 },
         },
@@ -144,9 +144,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'tractor_price_chain',
         label: 'Proponer precios mínimos y veto a intermediarios',
-        summary: '+1.9% voto · +6% Cohesión · Economía -10',
+        summary: '+1.4% voto · +6% Cohesión · Economía -10',
         effects: {
-          voteDelta: 1.9,
+          voteDelta: 1.4,
           cohesionDelta: 6,
           ideologyShift: { economic: -10 },
         },
@@ -168,9 +168,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'const_citizens_assembly',
         label: 'Exigir referéndums vinculantes y listas abiertas',
-        summary: '+2.4% voto · Institucional -15 · +6 Alerta',
+        summary: '+1.7% voto · Institucional -15 · +6 Alerta',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           alertDelta: 6,
           ideologyShift: { institutional: -15 },
         },
@@ -178,19 +178,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'const_proportional_techno',
         label: 'Blindar organismos independientes y voto técnico',
-        summary: '-8 Alerta · +1.5% voto · Institucional +15',
+        summary: '-8 Alerta · +1.1% voto · Institucional +15',
         effects: {
           alertDelta: -8,
-          voteDelta: 1.5,
+          voteDelta: 1.1,
           ideologyShift: { institutional: 15 },
         },
       },
       {
         id: 'const_decentralize',
         label: 'Transferir competencias fiscales a las regiones',
-        summary: '+2.1% voto periférico · Soberanía -12 · -5% Cohesión central',
+        summary: '+1.5% voto periférico · Soberanía -12 · -5% Cohesión central',
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           cohesionDelta: -5,
           ideologyShift: { sovereignty: -12 },
         },
@@ -211,9 +211,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'campus_support',
         label: 'Respaldar el pliego estudiantil en primera línea',
-        summary: '+2.2% voto joven · Social -10 · Ecología +8 · +5 Alerta',
+        summary: '+1.6% voto joven · Social -10 · Ecología +8 · +5 Alerta',
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           alertDelta: 5,
           ideologyShift: { social: -10, ecology: 8 },
         },
@@ -221,15 +221,15 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'campus_dialogue',
         label: 'Mediar con rectores sin avalar ocupaciones',
-        summary: '+10 CP · -5 Alerta · +1.1% voto',
-        effects: { cpDelta: 10, alertDelta: -5, voteDelta: 1.1 },
+        summary: '+10 CP · -5 Alerta · +0.8% voto',
+        effects: { cpDelta: 10, alertDelta: -5, voteDelta: 0.8 },
       },
       {
         id: 'campus_law_order',
         label: 'Exigir desalojo y defensa de la normalidad académica',
-        summary: '+1.8% voto conservador · Social +10 · Institucional +8',
+        summary: '+1.3% voto conservador · Social +10 · Institucional +8',
         effects: {
-          voteDelta: 1.8,
+          voteDelta: 1.3,
           ideologyShift: { social: 10, institutional: 8 },
         },
       },
@@ -250,9 +250,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'dossier_publish_raw',
         label: 'Publicar todo de golpe en rueda de prensa',
-        summary: '+2.8% voto · +10 Alerta · desencadena réplica judicial',
+        summary: '+2.0% voto · +10 Alerta · desencadena réplica judicial',
         effects: {
-          voteDelta: 2.8,
+          voteDelta: 2.0,
           alertDelta: 10,
           chainEventId: 'ext_whistleblower_chain_2',
         },
@@ -260,10 +260,10 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'dossier_prosecutor',
         label: 'Entregarlo formalmente en Fiscalía sin espectáculo',
-        summary: '-6 Sospecha · +1.6% voto · Institucional +8',
+        summary: '-6 Sospecha · +1.2% voto · Institucional +8',
         effects: {
           suspicionDelta: -6,
-          voteDelta: 1.6,
+          voteDelta: 1.2,
           ideologyShift: { institutional: 8 },
         },
       },
@@ -293,15 +293,15 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'chain2_press_shield',
         label: 'Canalizar defensa con consorcio de prensa libre',
-        summary: '-12 CP · +1.6% voto · -8 Alerta',
+        summary: '-12 CP · +1.2% voto · -8 Alerta',
         costCp: 12,
-        effects: { voteDelta: 1.6, alertDelta: -8 },
+        effects: { voteDelta: 1.2, alertDelta: -8 },
       },
       {
         id: 'chain2_parliament_immunity',
         label: 'Convertir el proceso en moción de censura mediática',
-        summary: '+2.4% voto · +10% Cohesión · +10 Alerta',
-        effects: { voteDelta: 2.4, cohesionDelta: 10, alertDelta: 10 },
+        summary: '+1.7% voto · +10% Cohesión · +10 Alerta',
+        effects: { voteDelta: 1.7, cohesionDelta: 10, alertDelta: 10 },
       },
       {
         id: 'chain2_retreat',
@@ -325,18 +325,18 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'border_strict_control',
         label: 'Control estricto, cuotas vinculadas a empleo y retorno',
-        summary: '+2.4% voto · Soberanía +14 · Social +8',
+        summary: '+1.7% voto · Soberanía +14 · Social +8',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           ideologyShift: { sovereignty: 14, social: 8 },
         },
       },
       {
         id: 'border_regularize_rights',
         label: 'Regularización ágil y reparto solidario municipal',
-        summary: '+2.1% voto · Social -12 · Soberanía -10 · +5 Alerta',
+        summary: '+1.5% voto · Social -12 · Soberanía -10 · +5 Alerta',
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           alertDelta: 5,
           ideologyShift: { social: -12, sovereignty: -10 },
         },
@@ -368,19 +368,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cyber_sovereign_cloud',
         label: 'Proponer nube soberana y reservas de efectivo',
-        summary: '+2.2% voto · Tecnología +10 · Soberanía +8 · -10 CP',
+        summary: '+1.6% voto · Tecnología +10 · Soberanía +8 · -10 CP',
         costCp: 10,
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           ideologyShift: { technology: 10, sovereignty: 8 },
         },
       },
       {
         id: 'cyber_analog_backup',
         label: 'Exigir derecho legal al pago en efectivo y red analógica',
-        summary: '+2.0% voto · Tecnología -14 · +6% Cohesión',
+        summary: '+1.4% voto · Tecnología -14 · +6% Cohesión',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           cohesionDelta: 6,
           ideologyShift: { technology: -14 },
         },
@@ -388,8 +388,8 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cyber_emergency_aid',
         label: 'Desplegar brigadas locales de asistencia vecinal',
-        summary: '+1.6% voto · -8 Alerta · +8% Cohesión',
-        effects: { voteDelta: 1.6, alertDelta: -8, cohesionDelta: 8 },
+        summary: '+1.2% voto · -8 Alerta · +8% Cohesión',
+        effects: { voteDelta: 1.2, alertDelta: -8, cohesionDelta: 8 },
       },
     ],
   },
@@ -407,9 +407,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'pen_tax_wealth',
         label: 'Subir cotizaciones altas y blindar poder adquisitivo',
-        summary: '+2.3% voto · Economía -12 · +5 Alerta',
+        summary: '+1.7% voto · Economía -12 · +5 Alerta',
         effects: {
-          voteDelta: 2.3,
+          voteDelta: 1.7,
           alertDelta: 5,
           ideologyShift: { economic: -12 },
         },
@@ -417,19 +417,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'pen_private_pillars',
         label: 'Fomentar cuentas mixtas de capitalización individual',
-        summary: '+14 CP · +1.7% voto · Economía +12',
+        summary: '+14 CP · +1.2% voto · Economía +12',
         effects: {
           cpDelta: 14,
-          voteDelta: 1.7,
+          voteDelta: 1.2,
           ideologyShift: { economic: 12 },
         },
       },
       {
         id: 'pen_natality_bonus',
         label: 'Pacto demográfico de conciliación y ayudas familiares',
-        summary: '+1.9% voto · Social +8 · Ecología +4',
+        summary: '+1.4% voto · Social +8 · Ecología +4',
         effects: {
-          voteDelta: 1.9,
+          voteDelta: 1.4,
           ideologyShift: { social: 8, ecology: 4 },
         },
       },
@@ -449,9 +449,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'mix_100_green',
         label: 'Acelerar cierre fósil y macroinversión renovable',
-        summary: '+2.0% voto · Ecología +16 · +5 Alerta industrial',
+        summary: '+1.4% voto · Ecología +16 · +5 Alerta industrial',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           alertDelta: 5,
           ideologyShift: { ecology: 16 },
         },
@@ -459,19 +459,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'mix_nuclear_tech',
         label: 'Combinar reactores modulares con renovables',
-        summary: '+1.8% voto · Tecnología +10 · Ecología +4 · Institucional +6',
+        summary: '+1.3% voto · Tecnología +10 · Ecología +4 · Institucional +6',
         effects: {
-          voteDelta: 1.8,
+          voteDelta: 1.3,
           ideologyShift: { technology: 10, ecology: 4, institutional: 6 },
         },
       },
       {
         id: 'mix_cheap_baseload',
         label: 'Priorizar energía barata para salvar fábricas locales',
-        summary: '+12 CP · +2.1% voto · Ecología -14',
+        summary: '+12 CP · +1.5% voto · Ecología -14',
         effects: {
           cpDelta: 12,
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           ideologyShift: { ecology: -14 },
         },
       },
@@ -492,25 +492,25 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'df_forensic_proof',
         label: 'Publicar análisis forense espectral en 2 horas',
-        summary: '-12 CP · +1.8% voto · -8 Alerta',
+        summary: '-12 CP · +1.3% voto · -8 Alerta',
         costCp: 12,
-        effects: { voteDelta: 1.8, alertDelta: -8 },
+        effects: { voteDelta: 1.3, alertDelta: -8 },
       },
       {
         id: 'df_counter_meme',
         label: 'Ridiculizar la burda manipulación con campaña viral',
-        summary: '+2.4% voto si funciona (35% riesgo)',
+        summary: '+1.7% voto si funciona (35% riesgo)',
         riskPercent: 35,
-        effects: { voteDelta: 2.4, cohesionDelta: 6 },
+        effects: { voteDelta: 1.7, cohesionDelta: 6 },
         failEffects: { voteDelta: -2.0, alertDelta: 10, cohesionDelta: -8 },
       },
       {
         id: 'df_ban_ai_ads',
         label: 'Liderar pacto urgente para etiquetar toda IA política',
-        summary: '-10 Alerta · +1.2% voto · Tecnología -8 · Institucional +10',
+        summary: '-10 Alerta · +0.9% voto · Tecnología -8 · Institucional +10',
         effects: {
           alertDelta: -10,
-          voteDelta: 1.2,
+          voteDelta: 0.9,
           ideologyShift: { technology: -8, institutional: 10 },
         },
       },
@@ -535,9 +535,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'es_recentr',
         label: 'Proponer armonización fiscal y caja única nacional',
-        summary: '+2.6% voto · Soberanía +14 · +5 Alerta periférica',
+        summary: '+1.9% voto · Soberanía +14 · +5 Alerta periférica',
         effects: {
-          voteDelta: 2.6,
+          voteDelta: 1.9,
           alertDelta: 5,
           ideologyShift: { sovereignty: 14 },
         },
@@ -545,18 +545,18 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'es_federal_concert',
         label: 'Defender federalismo asimétrico y pacto municipal',
-        summary: '+2.4% voto · Soberanía -14 · Institucional -6',
+        summary: '+1.7% voto · Soberanía -14 · Institucional -6',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           ideologyShift: { sovereignty: -14, institutional: -6 },
         },
       },
       {
         id: 'es_tourism_cap',
         label: 'Moratoria turística y plan de vivienda pública',
-        summary: '+2.2% voto urbano · Ecología +10 · Economía -8',
+        summary: '+1.6% voto urbano · Ecología +10 · Economía -8',
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           ideologyShift: { ecology: 10, economic: -8 },
         },
       },
@@ -577,28 +577,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'us_rustbelt',
         label: 'Girar hacia reindustrialización del Rust Belt y aranceles',
-        summary: '+2.8% voto · Soberanía +12 · Economía -8',
+        summary: '+2.0% voto · Soberanía +12 · Economía -8',
         effects: {
-          voteDelta: 2.8,
+          voteDelta: 2.0,
           ideologyShift: { sovereignty: 12, economic: -8 },
         },
       },
       {
         id: 'us_sunbelt_tech',
         label: 'Prometer desregulación tech e inversión en el Sun Belt',
-        summary: '+18 CP · +2.0% voto · Tecnología +14 · Economía +10',
+        summary: '+18 CP · +1.4% voto · Tecnología +14 · Economía +10',
         effects: {
           cpDelta: 18,
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           ideologyShift: { technology: 14, economic: 10 },
         },
       },
       {
         id: 'us_abolish_college',
         label: 'Campaña por voto popular directo y reforma sanitaria',
-        summary: '+2.5% voto urbano · Institucional -12 · Social -10',
+        summary: '+1.8% voto urbano · Institucional -12 · Social -10',
         effects: {
-          voteDelta: 2.5,
+          voteDelta: 1.8,
           ideologyShift: { institutional: -12, social: -10 },
         },
       },
@@ -619,9 +619,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'fr_ric_referendum',
         label: 'Exigir Referéndum de Iniciativa Ciudadana y VI República',
-        summary: '+2.8% voto · Institucional -16 · +6 Alerta',
+        summary: '+2.0% voto · Institucional -16 · +6 Alerta',
         effects: {
-          voteDelta: 2.8,
+          voteDelta: 2.0,
           alertDelta: 6,
           ideologyShift: { institutional: -16 },
         },
@@ -629,9 +629,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'fr_nuclear_sovereignty',
         label: 'Pacto de reindustrialización nuclear y poder adquisitivo',
-        summary: '+2.2% voto · Soberanía +10 · Tecnología +8',
+        summary: '+1.6% voto · Soberanía +10 · Tecnología +8',
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           ideologyShift: { sovereignty: 10, technology: 8 },
         },
       },
@@ -662,28 +662,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'de_reform_debt_brake',
         label: 'Reformar el freno de deuda para infraestructuras verdes',
-        summary: '+2.4% voto · Economía -10 · Ecología +12',
+        summary: '+1.7% voto · Economía -10 · Ecología +12',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           ideologyShift: { economic: -10, ecology: 12 },
         },
       },
       {
         id: 'de_keep_ordoliberal',
         label: 'Blindar estabilidad fiscal y reducir burocracia industrial',
-        summary: '+16 CP · +2.0% voto · Economía +12 · Ecología -8',
+        summary: '+16 CP · +1.4% voto · Economía +12 · Ecología -8',
         effects: {
           cpDelta: 16,
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           ideologyShift: { economic: 12, ecology: -8 },
         },
       },
       {
         id: 'de_mittelstand_digital',
         label: 'Plan exprés de digitalización para el Mittelstand',
-        summary: '+2.1% voto · Tecnología +14 · Institucional +6',
+        summary: '+1.5% voto · Tecnología +14 · Institucional +6',
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           ideologyShift: { technology: 14, institutional: 6 },
         },
       },
@@ -704,29 +704,29 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'it_south_cohesion',
         label: 'Defender fondo nacional de nivelación y empleo público',
-        summary: '+2.5% voto · Economía -10 · Soberanía +8',
+        summary: '+1.8% voto · Economía -10 · Soberanía +8',
         effects: {
-          voteDelta: 2.5,
+          voteDelta: 1.8,
           ideologyShift: { economic: -10, sovereignty: 8 },
         },
       },
       {
         id: 'it_fiscal_federal',
         label: 'Respaldar autonomía fiscal de las regiones productivas',
-        summary: '+14 CP · +2.1% voto · Soberanía -12 · Economía +10',
+        summary: '+14 CP · +1.5% voto · Soberanía -12 · Economía +10',
         effects: {
           cpDelta: 14,
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           ideologyShift: { sovereignty: -12, economic: 10 },
         },
       },
       {
         id: 'it_eu_recovery_audit',
         label: 'Exigir gestión técnica transparente de fondos PNRR',
-        summary: '-6 Alerta · +1.7% voto · Institucional +12',
+        summary: '-6 Alerta · +1.2% voto · Institucional +12',
         effects: {
           alertDelta: -6,
-          voteDelta: 1.7,
+          voteDelta: 1.2,
           ideologyShift: { institutional: 12 },
         },
       },
@@ -747,9 +747,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'br_bioeconomy',
         label: 'Impulsar bioeconomía amazónica y crédito verde',
-        summary: '+2.5% voto · Ecología +16 · -4 Alerta internacional',
+        summary: '+1.8% voto · Ecología +16 · -4 Alerta internacional',
         effects: {
-          voteDelta: 2.5,
+          voteDelta: 1.8,
           alertDelta: -4,
           ideologyShift: { ecology: 16 },
         },
@@ -757,19 +757,19 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'br_agro_export',
         label: 'Blindar competitividad agroindustrial y logística',
-        summary: '+16 CP · +2.2% voto · Ecología -12 · Economía +10',
+        summary: '+16 CP · +1.6% voto · Ecología -12 · Economía +10',
         effects: {
           cpDelta: 16,
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           ideologyShift: { ecology: -12, economic: 10 },
         },
       },
       {
         id: 'br_popular_credit',
         label: 'Priorizar exención fiscal en cesta básica y salario',
-        summary: '+2.4% voto · +6% Cohesión · Economía -12',
+        summary: '+1.7% voto · +6% Cohesión · Economía -12',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           cohesionDelta: 6,
           ideologyShift: { economic: -12 },
         },
@@ -791,28 +791,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'mx_state_energy',
         label: 'Priorizar soberanía eléctrica y programas sociales directos',
-        summary: '+2.6% voto · Soberanía +12 · Economía -10',
+        summary: '+1.9% voto · Soberanía +12 · Economía -10',
         effects: {
-          voteDelta: 2.6,
+          voteDelta: 1.9,
           ideologyShift: { sovereignty: 12, economic: -10 },
         },
       },
       {
         id: 'mx_clean_nearshoring',
         label: 'Atraer manufactura tecnológica con garantías judiciales',
-        summary: '+16 CP · +2.0% voto · Institucional +12 · Tecnología +10',
+        summary: '+16 CP · +1.4% voto · Institucional +12 · Tecnología +10',
         effects: {
           cpDelta: 16,
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           ideologyShift: { institutional: 12, technology: 10 },
         },
       },
       {
         id: 'mx_municipal_guard',
         label: 'Fortalecer policías cívicas locales y presupuesto directo',
-        summary: '+2.1% voto · Soberanía -8 · +5% Cohesión',
+        summary: '+1.5% voto · Soberanía -8 · +5% Cohesión',
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           cohesionDelta: 5,
           ideologyShift: { sovereignty: -8 },
         },
@@ -834,10 +834,10 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'ar_shock_fiscal',
         label: 'Proponer ancla fiscal estricta y apertura comercial',
-        summary: '+16 CP · +2.4% voto · Economía +16 · +6 Alerta social',
+        summary: '+16 CP · +1.7% voto · Economía +16 · +6 Alerta social',
         effects: {
           cpDelta: 16,
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           alertDelta: 6,
           ideologyShift: { economic: 16 },
         },
@@ -845,18 +845,18 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'ar_industrial_wage',
         label: 'Paritarias libres, crédito productivo y tarifa social',
-        summary: '+2.5% voto · Economía -14 · Soberanía +8',
+        summary: '+1.8% voto · Economía -14 · Soberanía +8',
         effects: {
-          voteDelta: 2.5,
+          voteDelta: 1.8,
           ideologyShift: { economic: -14, sovereignty: 8 },
         },
       },
       {
         id: 'ar_provincial_resources',
         label: 'Acuerdo con gobernadores por litio, gas y coparticipación',
-        summary: '+2.1% voto · Soberanía -10 · +6% Cohesión',
+        summary: '+1.5% voto · Soberanía -10 · +6% Cohesión',
         effects: {
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           cohesionDelta: 6,
           ideologyShift: { sovereignty: -10 },
         },
@@ -878,9 +878,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'eeu_unlock_funds',
         label: 'Acordar homologación judicial y desbloquear fondos UE',
-        summary: '+2.3% voto · Soberanía -12 · Institucional +12 · -6 Alerta',
+        summary: '+1.7% voto · Soberanía -12 · Institucional +12 · -6 Alerta',
         effects: {
-          voteDelta: 2.3,
+          voteDelta: 1.7,
           alertDelta: -6,
           ideologyShift: { sovereignty: -12, institutional: 12 },
         },
@@ -888,9 +888,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'eeu_sovereign_veto',
         label: 'Rechazar tutelas externas y reforzar defensa nacional',
-        summary: '+2.4% voto · Soberanía +16 · +6 Alerta',
+        summary: '+1.7% voto · Soberanía +16 · +6 Alerta',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           alertDelta: 6,
           ideologyShift: { sovereignty: 16 },
         },
@@ -898,10 +898,10 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'eeu_digital_gov',
         label: 'Modernizar administración digital y energía nuclear civil',
-        summary: '+14 CP · +1.8% voto · Tecnología +12',
+        summary: '+14 CP · +1.3% voto · Tecnología +12',
         effects: {
           cpDelta: 14,
-          voteDelta: 1.8,
+          voteDelta: 1.3,
           ideologyShift: { technology: 12 },
         },
       },
@@ -922,28 +922,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'neu_welfare_green',
         label: 'Tasa climática a grandes corporaciones y transporte gratis',
-        summary: '+2.3% voto · Ecología +14 · Economía -8',
+        summary: '+1.7% voto · Ecología +14 · Economía -8',
         effects: {
-          voteDelta: 2.3,
+          voteDelta: 1.7,
           ideologyShift: { ecology: 14, economic: -8 },
         },
       },
       {
         id: 'neu_innovation_hub',
         label: 'Atraer talento e inversión con marco fiscal ágil',
-        summary: '+16 CP · +1.9% voto · Economía +12 · Tecnología +12',
+        summary: '+16 CP · +1.4% voto · Economía +12 · Tecnología +12',
         effects: {
           cpDelta: 16,
-          voteDelta: 1.9,
+          voteDelta: 1.4,
           ideologyShift: { economic: 12, technology: 12 },
         },
       },
       {
         id: 'neu_civic_referendum',
         label: 'Consulta vinculante sobre servicios públicos municipales',
-        summary: '+2.0% voto · Institucional -10 · +6% Cohesión',
+        summary: '+1.4% voto · Institucional -10 · +6% Cohesión',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           cohesionDelta: 6,
           ideologyShift: { institutional: -10 },
         },
@@ -965,28 +965,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'seu_water_green',
         label: 'Plan de desalación solar y protección de acuíferos',
-        summary: '+2.4% voto · Ecología +14 · Tecnología +6',
+        summary: '+1.7% voto · Ecología +14 · Tecnología +6',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           ideologyShift: { ecology: 14, technology: 6 },
         },
       },
       {
         id: 'seu_youth_tax_break',
         label: 'Exención de IRPF joven y apoyo a autónomos',
-        summary: '+14 CP · +2.1% voto · Economía +10',
+        summary: '+14 CP · +1.5% voto · Economía +10',
         effects: {
           cpDelta: 14,
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           ideologyShift: { economic: 10 },
         },
       },
       {
         id: 'seu_wage_floor',
         label: 'Subida del salario mínimo y tope al alquiler turístico',
-        summary: '+2.3% voto · Economía -10 · +5 Alerta',
+        summary: '+1.7% voto · Economía -10 · +5 Alerta',
         effects: {
-          voteDelta: 2.3,
+          voteDelta: 1.7,
           alertDelta: 5,
           ideologyShift: { economic: -10 },
         },
@@ -1008,28 +1008,28 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'and_green_royalties',
         label: 'Royalties mineros para transición hídrica y educación',
-        summary: '+2.4% voto · Ecología +12 · Economía -8',
+        summary: '+1.7% voto · Ecología +12 · Economía -8',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           ideologyShift: { ecology: 12, economic: -8 },
         },
       },
       {
         id: 'and_investment_security',
         label: 'Estabilidad jurídica minera y mando unificado de seguridad',
-        summary: '+16 CP · +2.1% voto · Social +8 · Institucional +10',
+        summary: '+16 CP · +1.5% voto · Social +8 · Institucional +10',
         effects: {
           cpDelta: 16,
-          voteDelta: 2.1,
+          voteDelta: 1.5,
           ideologyShift: { social: 8, institutional: 10 },
         },
       },
       {
         id: 'and_constituent_cabildos',
         label: 'Cabildos regionales vinculantes sobre gasto local',
-        summary: '+2.2% voto · Institucional -14 · Soberanía -8',
+        summary: '+1.6% voto · Institucional -14 · Soberanía -8',
         effects: {
-          voteDelta: 2.2,
+          voteDelta: 1.6,
           ideologyShift: { institutional: -14, sovereignty: -8 },
         },
       },
@@ -1053,9 +1053,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cult_progressive',
         label: 'Defender diversidad cultural y ampliación de derechos',
-        summary: '+2.0% voto · Social -12 · +4 Alerta',
+        summary: '+1.4% voto · Social -12 · +4 Alerta',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           alertDelta: 4,
           ideologyShift: { social: -12 },
         },
@@ -1063,9 +1063,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cult_traditional',
         label: 'Reivindicar valores tradicionales y neutralidad institucional',
-        summary: '+2.0% voto · Social +12 · +4 Alerta',
+        summary: '+1.4% voto · Social +12 · +4 Alerta',
         effects: {
-          voteDelta: 2.0,
+          voteDelta: 1.4,
           alertDelta: 4,
           ideologyShift: { social: 12 },
         },
@@ -1073,8 +1073,8 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cult_dodge_material',
         label: 'Desviar el foco hacia salarios, precios y vivienda',
-        summary: '+1.6% voto · -6 Alerta · +6% Cohesión',
-        effects: { voteDelta: 1.6, alertDelta: -6, cohesionDelta: 6 },
+        summary: '+1.2% voto · -6 Alerta · +6% Cohesión',
+        effects: { voteDelta: 1.2, alertDelta: -6, cohesionDelta: 6 },
       },
     ],
   },
@@ -1092,22 +1092,22 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'pod_freestyle',
         label: 'Acudir sin asesores y debatir durante 3 horas',
-        summary: '+2.6% voto si conecta (25% riesgo de patinazo)',
+        summary: '+1.9% voto si conecta (25% riesgo de patinazo)',
         riskPercent: 25,
-        effects: { voteDelta: 2.6, cohesionDelta: 6, ideologyShift: { technology: 6 } },
+        effects: { voteDelta: 1.9, cohesionDelta: 6, ideologyShift: { technology: 6 } },
         failEffects: { voteDelta: -1.2, alertDelta: 7, cohesionDelta: -6 },
       },
       {
         id: 'pod_policy_deck',
         label: 'Llevar dossier técnico con infografías verificables',
-        summary: '+1.5% voto · +10 CP · Institucional +6',
-        effects: { cpDelta: 10, voteDelta: 1.5, ideologyShift: { institutional: 6 } },
+        summary: '+1.1% voto · +10 CP · Institucional +6',
+        effects: { cpDelta: 10, voteDelta: 1.1, ideologyShift: { institutional: 6 } },
       },
       {
         id: 'pod_host_townhall',
         label: 'Convertir el formato en asamblea abierta con público',
-        summary: '+1.8% voto · +7% Cohesión · Institucional -8',
-        effects: { voteDelta: 1.8, cohesionDelta: 7, ideologyShift: { institutional: -8 } },
+        summary: '+1.3% voto · +7% Cohesión · Institucional -8',
+        effects: { voteDelta: 1.3, cohesionDelta: 7, ideologyShift: { institutional: -8 } },
       },
     ],
   },
@@ -1125,20 +1125,20 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'pyme_flat_quota',
         label: 'Cuota progresiva real y simplificación de ventanilla única',
-        summary: '+2.1% voto · Economía +6 · Institucional +6',
-        effects: { voteDelta: 2.1, ideologyShift: { economic: 6, institutional: 6 } },
+        summary: '+1.5% voto · Economía +6 · Institucional +6',
+        effects: { voteDelta: 1.5, ideologyShift: { economic: 6, institutional: 6 } },
       },
       {
         id: 'pyme_digital_tax',
         label: 'Tasa a gigantes del comercio electrónico para financiar barrios',
-        summary: '+2.3% voto · Economía -8 · Soberanía +8',
-        effects: { voteDelta: 2.3, ideologyShift: { economic: -8, sovereignty: 8 } },
+        summary: '+1.7% voto · Economía -8 · Soberanía +8',
+        effects: { voteDelta: 1.7, ideologyShift: { economic: -8, sovereignty: 8 } },
       },
       {
         id: 'pyme_paper_option',
         label: 'Eliminar trámites digitales obligatorios y tasas locales',
-        summary: '+1.9% voto · Tecnología -10 · +10 CP',
-        effects: { cpDelta: 10, voteDelta: 1.9, ideologyShift: { technology: -10 } },
+        summary: '+1.4% voto · Tecnología -10 · +10 CP',
+        effects: { cpDelta: 10, voteDelta: 1.4, ideologyShift: { technology: -10 } },
       },
     ],
   },
@@ -1172,9 +1172,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'jour_counter_narrative',
         label: 'Publicar vínculos del grupo mediático con tus rivales',
-        summary: '+2.0% voto · +12 Alerta · 40% riesgo de escalada judicial',
+        summary: '+1.4% voto · +12 Alerta · 40% riesgo de escalada judicial',
         riskPercent: 40,
-        effects: { voteDelta: 2.0, alertDelta: 12, cohesionDelta: 6 },
+        effects: { voteDelta: 1.4, alertDelta: 12, cohesionDelta: 6 },
         failEffects: { suspicionDelta: 18, alertDelta: 16, voteDelta: -1.6 },
       },
     ],
@@ -1195,8 +1195,8 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'coal_reject_pure',
         label: 'Rechazar sillones y exigir el poder completo',
-        summary: '+2.4% voto · +12% Cohesión · +7 Alerta',
-        effects: { voteDelta: 2.4, cohesionDelta: 12, alertDelta: 7 },
+        summary: '+1.7% voto · +12% Cohesión · +7 Alerta',
+        effects: { voteDelta: 1.7, cohesionDelta: 12, alertDelta: 7 },
       },
       {
         id: 'coal_negotiate_clean',
@@ -1207,9 +1207,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'coal_snap_conditions',
         label: 'Exigir reforma electoral proporcional como condición',
-        summary: '+1.6% voto · Institucional -8 · -8 Alerta',
+        summary: '+1.2% voto · Institucional -8 · -8 Alerta',
         effects: {
-          voteDelta: 1.6,
+          voteDelta: 1.2,
           alertDelta: -8,
           ideologyShift: { institutional: -8 },
         },
@@ -1234,23 +1234,23 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'glob_brics_join',
         label: 'Integrar al Partido Total en la cámara multilateral',
-        summary: '+3.6% Influencia Global · -18 CP · +5% Cura Global',
+        summary: '+2.6% Influencia Global · -18 CP · +5% Cura Global',
         costCp: 18,
-        effects: { voteDelta: 3.6, globalCureDelta: 5 },
+        effects: { voteDelta: 2.6, globalCureDelta: 5 },
       },
       {
         id: 'glob_brics_bridge',
         label: 'Actuar como bisagra pragmática con Occidente y Asia',
-        summary: '+2.2% Influencia Global · +12 Estabilidad HQ · -6 Alerta',
-        effects: { voteDelta: 2.2, hqStabilityDelta: 12, alertDelta: -6 },
+        summary: '+1.6% Influencia Global · +12 Estabilidad HQ · -6 Alerta',
+        effects: { voteDelta: 1.6, hqStabilityDelta: 12, alertDelta: -6 },
       },
       {
         id: 'glob_brics_resources',
         label: 'Cerrar acuerdos bilaterales de energía y minerales',
-        summary: '+26 CP · +1.8% Influencia Global · Ecología -8',
+        summary: '+26 CP · +1.3% Influencia Global · Ecología -8',
         effects: {
           cpDelta: 26,
-          voteDelta: 1.8,
+          voteDelta: 1.3,
           ideologyShift: { ecology: -8 },
         },
       },
@@ -1277,9 +1277,9 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'un_open_protocol',
         label: 'Apadrinar código abierto federado imposible de censurar',
-        summary: '+2.8% Influencia Global · -6% Cura Global · Tecnología +10',
+        summary: '+2.0% Influencia Global · -6% Cura Global · Tecnología +10',
         effects: {
-          voteDelta: 2.8,
+          voteDelta: 2.0,
           globalCureDelta: -6,
           ideologyShift: { technology: 10 },
         },
@@ -1306,16 +1306,16 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'arc_invest_ports',
         label: 'Financiar consorcios portuarios con partidos afines',
-        summary: '+3.0% Influencia Global · -16 CP · Ecología -6',
+        summary: '+2.2% Influencia Global · -16 CP · Ecología -6',
         costCp: 16,
-        effects: { voteDelta: 3.0, ideologyShift: { ecology: -6 } },
+        effects: { voteDelta: 2.2, ideologyShift: { ecology: -6 } },
       },
       {
         id: 'arc_climate_treaty',
         label: 'Liderar moratoria ecológica para captar voto verde global',
-        summary: '+2.4% Influencia Global · -5 Alerta · Ecología +12',
+        summary: '+1.7% Influencia Global · -5 Alerta · Ecología +12',
         effects: {
-          voteDelta: 2.4,
+          voteDelta: 1.7,
           alertDelta: -5,
           ideologyShift: { ecology: 12 },
         },
@@ -1347,15 +1347,15 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'sat_mesh_launch',
         label: 'Activar red espejo descentralizada y emisoras locales',
-        summary: '-20 CP · +2.6% Influencia Global · -6% Cura Global',
+        summary: '-20 CP · +1.9% Influencia Global · -6% Cura Global',
         costCp: 20,
-        effects: { voteDelta: 2.6, globalCureDelta: -6 },
+        effects: { voteDelta: 1.9, globalCureDelta: -6 },
       },
       {
         id: 'sat_retaliate_hq',
         label: 'Aplicar reciprocidad regulatoria desde el país HQ',
-        summary: '+1.8% Influencia Global · +12 Alerta · +8% Cohesión',
-        effects: { voteDelta: 1.8, alertDelta: 12, cohesionDelta: 8 },
+        summary: '+1.3% Influencia Global · +12 Alerta · +8% Cohesión',
+        effects: { voteDelta: 1.3, alertDelta: 12, cohesionDelta: 8 },
       },
       {
         id: 'sat_legal_arbitration',
@@ -1416,15 +1416,15 @@ export const EXTENDED_EVENTS: GameEvent[] = [
       {
         id: 'cmf_lead_pact',
         label: 'Patrocinar el fondo con sello del Partido Total',
-        summary: '+3.5% Influencia Global · -20 CP · Ecología +12',
+        summary: '+2.5% Influencia Global · -20 CP · Ecología +12',
         costCp: 20,
-        effects: { voteDelta: 3.5, ideologyShift: { ecology: 12 } },
+        effects: { voteDelta: 2.5, ideologyShift: { ecology: 12 } },
       },
       {
         id: 'cmf_tech_patents',
         label: 'Liberar patentes limpias a cambio de alianzas políticas',
-        summary: '+2.8% Influencia Global · -7% Cura Global',
-        effects: { voteDelta: 2.8, globalCureDelta: -7 },
+        summary: '+2.0% Influencia Global · -7% Cura Global',
+        effects: { voteDelta: 2.0, globalCureDelta: -7 },
       },
       {
         id: 'cmf_prioritize_hq',

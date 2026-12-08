@@ -380,6 +380,7 @@ export default function App() {
       <EventModal
         activeEvent={gameState.activeEvent}
         politicalCapital={gameState.politicalCapital}
+        playerIdeology={playerParty?.ideology}
         onSelectOption={handleResolveEvent}
       />
 

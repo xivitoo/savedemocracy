@@ -1,7 +1,12 @@
 import { ALL_EVENTS, getEventById } from '../data/events/eventsRegistry';
 import { EventEffects, GameEvent, GameState } from '../types/game';
 import { calculateDhondtSeats } from './dhondt';
-import { applyVoteDelta, clamp, shiftIdeologyVector } from './ideologyMath';
+import {
+  applyVoteDelta,
+  clamp,
+  evaluateIdeologyShiftImpact,
+  shiftIdeologyVector,
+} from './ideologyMath';
 
 export function pickEligibleEvent(state: GameState): GameEvent | null {
   // Priority to chained events
@@ -70,6 +75,13 @@ export function applyEventEffects(
   optionLabel: string
 ): GameState {
   let next: GameState = { ...state };
+  const playerBefore = next.parties.find((p) => p.id === next.playerPartyId);
+
+  // Evaluate ideological coherence BEFORE mutating vector
+  const coherenceImpact =
+    playerBefore && effects.ideologyShift
+      ? evaluateIdeologyShiftImpact(playerBefore.ideology, effects.ideologyShift)
+      : null;
 
   if (effects.cpDelta) {
     const gained = Math.max(0, effects.cpDelta);
@@ -79,12 +91,19 @@ export function applyEventEffects(
       totalCpEarned: next.stats.totalCpEarned + gained,
     };
   }
-  if (effects.cohesionDelta) {
-    next.cohesion = clamp(next.cohesion + effects.cohesionDelta, 0, 100);
+
+  const totalCohesionDelta =
+    (effects.cohesionDelta ?? 0) + (coherenceImpact?.cohesionDelta ?? 0);
+  if (totalCohesionDelta !== 0) {
+    next.cohesion = clamp(next.cohesion + totalCohesionDelta, 0, 100);
   }
-  if (effects.alertDelta) {
-    next.alert = clamp(next.alert + effects.alertDelta, 0, 100);
+
+  const totalAlertDelta =
+    (effects.alertDelta ?? 0) + (coherenceImpact?.alertDelta ?? 0);
+  if (totalAlertDelta !== 0) {
+    next.alert = clamp(next.alert + totalAlertDelta, 0, 100);
   }
+
   if (effects.suspicionDelta) {
     next.suspicion = clamp(next.suspicion + effects.suspicionDelta, 0, 100);
   }
@@ -106,32 +125,44 @@ export function applyEventEffects(
     );
   }
 
-  if (effects.voteDelta) {
+  // Combine raw vote delta + coherence impact + institutional backlash
+  let rawVoteDelta = effects.voteDelta ?? 0;
+  if (rawVoteDelta > 0 && state.cohesion < 35) {
+    // Fractured apparatus dilutes campaign gains
+    rawVoteDelta *= 0.65;
+  }
+  if (state.alert >= 65 && (effects.alertDelta ?? 0) > 4 && rawVoteDelta > 0) {
+    // High institutional alert scares off moderate swing voters
+    rawVoteDelta -= 0.55;
+  }
+  if (coherenceImpact && coherenceImpact.voteDelta !== 0) {
+    rawVoteDelta += coherenceImpact.voteDelta;
+  }
+
+  if (Math.abs(rawVoteDelta) > 0.01) {
     if (next.act === 1) {
       next.parties = applyVoteDelta(
         next.parties,
         next.playerPartyId,
-        effects.voteDelta,
-        0.05,
+        rawVoteDelta,
+        0.04,
         next.cordonSanitaireActive
       );
       next.regions = next.regions.map((r) => ({
         ...r,
         playerSupport: clamp(
-          r.playerSupport + (effects.voteDelta ?? 0) * (r.isCapital ? 1.15 : 0.95),
-          0,
-          95
+          r.playerSupport + rawVoteDelta * (r.isCapital ? 1.1 : 0.9),
+          0.5,
+          72
         ),
       }));
     } else {
-      // Act II: distribute global influence boost across active blocs
-      const delta = effects.voteDelta;
       next.worldBlocs = next.worldBlocs.map((b) =>
         b.isHQ
           ? b
           : {
               ...b,
-              playerInfluence: clamp(b.playerInfluence + delta * 1.1, 0, 100),
+              playerInfluence: clamp(b.playerInfluence + rawVoteDelta * 1.1, 0, 100),
             }
       );
     }
@@ -165,14 +196,32 @@ export function applyEventEffects(
     next.electoralThreshold
   );
 
+  let extraNote = '';
+  if (coherenceImpact?.verdict === 'contradiction') {
+    extraNote = ` · Bandazo en ${coherenceImpact.contradictionAxes.join('/')}: bases descontentas (${coherenceImpact.cohesionDelta}% Cohesión, ${coherenceImpact.voteDelta}% voto).`;
+    next.newsTicker = [
+      {
+        id: `news_flipflop_${next.day}_${Math.random().toString(36).slice(2, 5)}`,
+        day: next.day,
+        text: `Crisis de coherencia: el giro contradictorio en ${coherenceImpact.contradictionAxes.join('/')} resta apoyo al partido`,
+        severity: 'warning' as const,
+      },
+      ...next.newsTicker,
+    ].slice(0, 14);
+  } else if (coherenceImpact?.verdict === 'coherent') {
+    extraNote = ' · Coherencia programática (+0.45% voto, +3% Cohesión).';
+  } else if (coherenceImpact?.verdict === 'radical') {
+    extraNote = ' · Radicalización extrema (+Alerta, fuga de votante moderado).';
+  }
+
   next.logs = [
     {
       id: `log_${next.day}_${Math.random().toString(36).slice(2, 7)}`,
       day: next.day,
       act: next.act,
       title: eventTitle,
-      detail: `Decisión: ${optionLabel}`,
-      kind: 'event' as const,
+      detail: `Decisión: ${optionLabel}${extraNote}`,
+      kind: coherenceImpact?.verdict === 'contradiction' ? ('crisis' as const) : ('event' as const),
     },
     ...next.logs,
   ].slice(0, 80);

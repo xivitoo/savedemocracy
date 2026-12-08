@@ -1,16 +1,19 @@
 import React from 'react';
 import { AlertTriangle, Clock } from 'lucide-react';
-import { ActiveEventState } from '../types/game';
+import { evaluateIdeologyShiftImpact } from '../engine/ideologyMath';
+import { ActiveEventState, IdeologyVector } from '../types/game';
 
 interface EventModalProps {
   activeEvent: ActiveEventState | null;
   politicalCapital: number;
+  playerIdeology?: IdeologyVector;
   onSelectOption: (optionId: string) => void;
 }
 
 export const EventModal: React.FC<EventModalProps> = ({
   activeEvent,
   politicalCapital,
+  playerIdeology,
   onSelectOption,
 }) => {
   if (!activeEvent) return null;
@@ -73,6 +76,11 @@ export const EventModal: React.FC<EventModalProps> = ({
           {event.options.map((opt) => {
             const cost = opt.costCp ?? 0;
             const canAfford = politicalCapital >= cost;
+            const coherence =
+              playerIdeology && opt.effects.ideologyShift
+                ? evaluateIdeologyShiftImpact(playerIdeology, opt.effects.ideologyShift)
+                : null;
+
             return (
               <button
                 key={opt.id}
@@ -94,6 +102,27 @@ export const EventModal: React.FC<EventModalProps> = ({
                 <p className="mt-1 text-xs font-mono tabular-nums text-neutral-600 dark:text-neutral-400">
                   {opt.summary}
                 </p>
+                {(coherence?.verdict === 'contradiction' ||
+                  coherence?.verdict === 'coherent' ||
+                  opt.riskPercent !== undefined) && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums">
+                    {coherence?.verdict === 'contradiction' && (
+                      <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                        ⚠ Bandazo en {coherence.contradictionAxes.join('/')} ({coherence.cohesionDelta}% Cohesión, {coherence.voteDelta}% voto)
+                      </span>
+                    )}
+                    {coherence?.verdict === 'coherent' && (
+                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                        ✓ Coherencia programática (+0.45% voto, +3% Cohesión)
+                      </span>
+                    )}
+                    {opt.riskPercent !== undefined && (
+                      <span className="text-red-600 dark:text-red-400">
+                        Riesgo de fallo: {opt.riskPercent}%
+                      </span>
+                    )}
+                  </div>
+                )}
               </button>
             );
           })}
