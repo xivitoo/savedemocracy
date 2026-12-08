@@ -77,14 +77,15 @@ function buildCartoTileUrl(theme: ThemeMode): string {
   let url =
     customUrl && customUrl.length > 0
       ? customUrl.replace('{style}', style)
-      : `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`;
+      : `https://{s}.basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png`;
 
   if (apiKey && apiKey.length > 0) {
-    if (url.includes('{api_key}')) {
-      url = url.replace('{api_key}', encodeURIComponent(apiKey));
-    } else {
+    const encoded = encodeURIComponent(apiKey);
+    if (url.includes('{key}') || url.includes('{api_key}')) {
+      url = url.replace(/\{key\}|\{api_key\}/g, encoded);
+    } else if (!/[?&](key|api_key)=/i.test(url)) {
       const sep = url.includes('?') ? '&' : '?';
-      url = `${url}${sep}api_key=${encodeURIComponent(apiKey)}`;
+      url = `${url}${sep}key=${encoded}`;
     }
   }
   return url;
