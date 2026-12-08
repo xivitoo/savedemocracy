@@ -46,6 +46,7 @@ jobs:
       - name: Build production bundle
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/savedemocracy/' }}
+          VITE_CARTODB_API_KEY: ${{ secrets.VITE_CARTODB_API_KEY || vars.VITE_CARTODB_API_KEY || '' }}
         run: npm run build
 
       - name: Upload Pages artifact

@@ -351,10 +351,11 @@ export default function App() {
           </div>
         </header>
 
-        {/* Interactive SVG Map */}
+        {/* Interactive CartoDB + GeoJSON Map */}
         <main className="relative flex-1 min-h-0 flex flex-col">
           <InteractiveMap
             state={gameState}
+            theme={theme}
             onCollectBubble={handleCollectBubble}
           />
         </main>
