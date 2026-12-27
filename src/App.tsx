@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
+  EyeOff,
   FastForward,
   FileJson,
+  GitBranch,
   Home,
   Moon,
   Pause,
   Play,
+  ScrollText,
   Sun,
+  Users,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -14,7 +19,7 @@ import { EndScreenModal } from './components/EndScreenModal';
 import { EventModal } from './components/EventModal';
 import { HemicycleBar } from './components/HemicycleBar';
 import { InteractiveMap } from './components/InteractiveMap';
-import { KofiFloatingToast, KofiFooterButton } from './components/KofiSupport';
+import { KOFI_URL, KofiCupIcon, KofiFloatingToast, KofiFooterButton } from './components/KofiSupport';
 import { MobileBottomSheet } from './components/MobileBottomSheet';
 import { OfflineIndicator, PwaInstallButton } from './components/PwaControls';
 import { SaveLoadModal } from './components/SaveLoadModal';
@@ -138,69 +143,155 @@ export default function App() {
       : `${calculateGlobalInfluence(gameState).toFixed(1)}% global`;
   const alertStatusText = getAlertStateLabel(gameState.alert);
 
+  const navItems: Array<{
+    id: SidebarTab;
+    label: string;
+    keyHint: string;
+    icon: typeof GitBranch;
+  }> = [
+    { id: 'tech', label: 'Árbol', keyHint: '1', icon: GitBranch },
+    {
+      id: 'parties',
+      label: gameState.act === 1 ? 'Partidos' : 'Bloques',
+      keyHint: '2',
+      icon: Users,
+    },
+    { id: 'covert', label: 'Cloacas', keyHint: '3', icon: EyeOff },
+    { id: 'log', label: 'Registro', keyHint: '4', icon: ScrollText },
+  ];
+
   return (
-    <div className="h-dvh w-screen overflow-hidden flex bg-neutral-50 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
-      {/* Desktop Left Tactical Sidebar */}
-      <aside className="hidden lg:flex lg:w-[395px] xl:w-[420px] shrink-0 flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
-        {/* Sidebar Header */}
-        <div className="p-3.5 border-b border-neutral-200 dark:border-neutral-800 space-y-2.5 shrink-0">
-          <div className="flex items-center justify-between gap-2">
-            <a
-              href="https://xiviot.com/"
-              className="min-h-[44px] px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-800 dark:text-neutral-200 inline-flex items-center gap-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 whitespace-nowrap"
-            >
-              <span>← Volver a la Suite</span>
-            </a>
+    <div className="h-dvh w-screen overflow-hidden flex bg-[var(--md-surface)] text-[var(--md-on-surface)]">
+      {/* Desktop M3 Navigation Rail (88px) */}
+      <nav
+        aria-label="Navegación principal"
+        className="hidden lg:flex w-[88px] shrink-0 h-dvh sticky top-0 flex-col items-center justify-between py-3 px-1.5 bg-[var(--md-surface-container-low)] border-r border-[var(--md-outline-variant)]/70"
+      >
+        <div className="flex flex-col items-center gap-2.5 w-full">
+          <a
+            href="https://xiviot.com/"
+            title="Volver a la Suite XivIoT"
+            aria-label="Volver a la Suite XivIoT"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </a>
 
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={exitToMenu}
-                title="Volver al menú principal"
-                aria-label="Volver al menú principal"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-              >
-                <Home className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={onToggleMuteButton(toggleMute)}
-                aria-label={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-              >
-                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Cambiar tema"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-              >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
+          <img
+            src={logoSrc}
+            width={40}
+            height={40}
+            alt="Save Democracy by XivIoT"
+            className="w-10 h-10 rounded-xl object-cover border border-[var(--md-outline-variant)]"
+          />
 
-          <div className="flex items-center gap-3">
-            <img
-              src={logoSrc}
-              alt="Save Democracy by XivIoT"
-              className="w-10 h-10 rounded-lg object-cover border border-neutral-200 dark:border-neutral-700 shrink-0"
-            />
-            <div className="min-w-0">
-              <p className="text-sm font-bold truncate">
-                Save Democracy by XivIoT
-              </p>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 truncate">
-                {gameState.act === 1
-                  ? `Acto I · ${gameState.countryName} (${playerParty?.shortName ?? ''})`
-                  : `Acto II · ${gameState.totalPartyName ?? 'Partido Total'}`}
-              </p>
-            </div>
+          <div className="w-full h-px bg-[var(--md-outline-variant)]/60 my-1" />
+
+          {/* Primary Game Destinations */}
+          <div className="flex flex-col items-center gap-1.5 w-full">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  title={`${item.label} [${item.keyHint}]`}
+                  className="group w-full flex flex-col items-center gap-1 py-1 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                >
+                  <span
+                    className={`w-14 h-8 rounded-full flex items-center justify-center md-transition ${
+                      isActive
+                        ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+                        : 'text-[var(--md-on-surface-variant)] group-hover:bg-[var(--md-surface-container-high)] group-hover:text-[var(--md-on-surface)]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span
+                    className={`text-[11px] leading-none font-medium ${
+                      isActive
+                        ? 'text-[var(--md-on-surface)] font-semibold'
+                        : 'text-[var(--md-on-surface-variant)]'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Operational Tabs */}
+        {/* Bottom Utility Actions */}
+        <div className="flex flex-col items-center gap-1 w-full">
+          <button
+            type="button"
+            onClick={exitToMenu}
+            title="Menú principal"
+            aria-label="Volver al menú principal"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            <Home className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsSaveModalOpen(true)}
+            title="Guardar o importar JSON"
+            aria-label="Guardar o cargar JSON"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            <FileJson className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleMute}
+            title={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
+            aria-label={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
+            className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title="Cambiar tema"
+            aria-label="Cambiar tema"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <a
+            href={KOFI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Apoyar en Ko-fi"
+            aria-label="Apoyar el proyecto con una Donación en Ko-fi"
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] hover:opacity-90 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+          >
+            <KofiCupIcon className="w-4 h-4" />
+          </a>
+        </div>
+      </nav>
+
+      {/* Desktop Operational Drawer Panel */}
+      <aside className="hidden lg:flex lg:w-[344px] xl:w-[376px] shrink-0 flex-col bg-[var(--md-surface-container-lowest)] border-r border-[var(--md-outline-variant)]/70">
+        <div className="px-4 py-3 border-b border-[var(--md-outline-variant)]/60 flex items-center justify-between gap-2 shrink-0">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[var(--md-on-surface)] truncate">
+              Save Democracy
+            </p>
+            <p className="text-xs text-[var(--md-on-surface-variant)] truncate">
+              {gameState.act === 1
+                ? `Acto I · ${gameState.countryName} · ${playerParty?.shortName ?? ''}`
+                : `Acto II · ${gameState.totalPartyName ?? 'Partido Total'}`}
+            </p>
+          </div>
+          <PwaInstallButton compact />
+        </div>
+
         <div className="flex-1 min-h-0 flex flex-col">
           <TacticalTabs
             state={gameState}
@@ -209,119 +300,132 @@ export default function App() {
             onUnlockTech={handleUnlockTech}
             onCovertAction={handleCovertAction}
             onOpenSaveModal={() => setIsSaveModalOpen(true)}
+            hideTabBar
+            useThinScrollbar
           />
         </div>
 
-        {/* Sidebar Footer */}
-        <footer className="p-3 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-2 shrink-0">
-          <PwaInstallButton compact />
-          <div className="flex items-center gap-2 ml-auto">
-            <button
-              type="button"
-              onClick={() => setIsSaveModalOpen(true)}
-              aria-label="Guardar o cargar JSON"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-            >
-              <FileJson className="w-4 h-4" />
-            </button>
-            <KofiFooterButton compact />
-          </div>
+        <footer className="px-4 py-2.5 border-t border-[var(--md-outline-variant)]/60 bg-[var(--md-surface-container-low)] flex items-center justify-between gap-2 shrink-0">
+          <a
+            href="https://xiviot.com/"
+            className="text-xs font-medium text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] md-transition whitespace-nowrap"
+          >
+            ← Suite XivIoT
+          </a>
+          <KofiFooterButton compact />
         </footer>
       </aside>
 
       {/* Main Viewport Column */}
       <div className="flex-1 min-w-0 flex flex-col h-full">
-        {/* Top Tactical HUD */}
-        <header className="pt-safe border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md px-3 sm:px-4 py-2 shrink-0 z-20">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* Mobile Compact Suite Link + Brand */}
-            <div className="flex lg:hidden items-center gap-2 min-w-0">
+        {/* Compact Sticky Top App Bar */}
+        <header className="pt-safe md-bar-glass border-b border-[var(--md-outline-variant)]/70 px-3 sm:px-5 shrink-0 z-20">
+          <div className="min-h-14 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            {/* Mobile Compact Brand & Actions */}
+            <div className="flex lg:hidden items-center gap-1.5 min-w-0">
               <a
                 href="https://xiviot.com/"
-                className="min-h-[44px] px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                aria-label="Volver a la Suite XivIoT"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] md-transition"
               >
-                <span>← Volver a la Suite</span>
+                <ArrowLeft className="w-5 h-5" />
               </a>
               <button
                 type="button"
                 onClick={exitToMenu}
                 aria-label="Menú principal"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] md-transition"
               >
                 <Home className="w-4 h-4" />
               </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] md-transition"
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
             </div>
 
-            {/* 5 Core Metrics */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular-nums">
-              <span>
-                <strong className="text-neutral-950 dark:text-neutral-100">
+            {/* Core Tactical Metrics */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[var(--md-on-surface)]">
+              <span className="inline-flex items-baseline gap-1">
+                <strong className="text-[var(--md-tertiary)] font-bold">
                   {Math.floor(gameState.politicalCapital)}
-                </strong>{' '}
-                <span className="text-neutral-500 dark:text-neutral-400">CP</span>
-              </span>
-              <span>
-                <strong className="text-neutral-950 dark:text-neutral-100">
-                  {voteOrGlobal}
                 </strong>
+                <span className="text-[var(--md-on-surface-variant)]">CP</span>
               </span>
+              <span aria-hidden="true" className="text-[var(--md-outline)]">·</span>
+              <span className="font-semibold">{voteOrGlobal}</span>
+              <span aria-hidden="true" className="hidden sm:inline text-[var(--md-outline)]">·</span>
               <span
                 className={
                   gameState.cohesion < 30
-                    ? 'text-red-600 dark:text-red-400 font-semibold'
-                    : ''
+                    ? 'text-[var(--md-error)] font-semibold'
+                    : 'text-[var(--md-on-surface-variant)]'
                 }
               >
                 Cohesión {Math.round(gameState.cohesion)}%
               </span>
+              <span aria-hidden="true" className="hidden sm:inline text-[var(--md-outline)]">·</span>
               <span
                 className={
-                  gameState.alert >= 50
-                    ? 'text-amber-700 dark:text-amber-400 font-semibold'
-                    : ''
+                  gameState.alert >= 75
+                    ? 'text-[var(--md-error)] font-semibold'
+                    : gameState.alert >= 50
+                      ? 'text-[var(--md-warning)] font-semibold'
+                      : 'text-[var(--md-on-surface-variant)]'
                 }
               >
                 Alerta {Math.round(gameState.alert)}% ({alertStatusText})
               </span>
             </div>
 
-            {/* Simulation Speed & Mobile Quick Toggles */}
-            <div className="flex items-center gap-1.5 ml-auto">
-              <span className="font-mono tabular-nums text-xs font-semibold text-neutral-700 dark:text-neutral-300 mr-1">
+            {/* Simulation Speed & Mobile Theme Toggle */}
+            <div className="flex items-center gap-1 ml-auto">
+              <span className="font-mono tabular-nums text-xs font-semibold text-[var(--md-on-surface-variant)] mr-1.5">
                 Día {gameState.day}
               </span>
-              {([0, 1, 2, 3] as GameSpeed[]).map((spd) => {
-                const active = gameState.speed === spd;
-                return (
-                  <button
-                    key={spd}
-                    type="button"
-                    onClick={() => setSpeed(spd)}
-                    aria-label={spd === 0 ? 'Pausar simulación' : `Velocidad ${spd}x`}
-                    className={`min-h-[44px] min-w-[44px] lg:min-w-[36px] lg:min-h-[36px] rounded-lg border text-xs font-mono font-semibold flex items-center justify-center transition-colors ${
-                      active
-                        ? 'bg-neutral-950 text-white border-neutral-950 dark:bg-neutral-100 dark:text-neutral-950 dark:border-neutral-100'
-                        : 'border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                    }`}
-                  >
-                    {spd === 0 ? (
-                      <Pause className="w-3.5 h-3.5" />
-                    ) : spd === 1 ? (
-                      <Play className="w-3.5 h-3.5" />
-                    ) : spd === 2 ? (
-                      '2×'
-                    ) : (
-                      <FastForward className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                );
-              })}
+              <div
+                className="inline-flex items-center rounded-full bg-[var(--md-surface-container)] p-0.5 border border-[var(--md-outline-variant)]/60"
+                role="group"
+                aria-label="Velocidad de simulación"
+              >
+                {([0, 1, 2, 3] as GameSpeed[]).map((spd) => {
+                  const active = gameState.speed === spd;
+                  return (
+                    <button
+                      key={spd}
+                      type="button"
+                      onClick={() => setSpeed(spd)}
+                      aria-pressed={active}
+                      aria-label={spd === 0 ? 'Pausar simulación' : `Velocidad ${spd}x`}
+                      className={`min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[36px] rounded-full text-xs font-mono font-semibold flex items-center justify-center md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
+                        active
+                          ? 'bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)]'
+                          : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
+                      }`}
+                    >
+                      {spd === 0 ? (
+                        <Pause className="w-3.5 h-3.5" />
+                      ) : spd === 1 ? (
+                        <Play className="w-3.5 h-3.5" />
+                      ) : spd === 2 ? (
+                        '2×'
+                      ) : (
+                        <FastForward className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
 
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Cambiar tema"
-                className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700"
+                className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] md-transition"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -329,17 +433,17 @@ export default function App() {
           </div>
 
           {/* Live News Ticker */}
-          <div className="mt-1.5 overflow-hidden border-t border-neutral-100 dark:border-neutral-800 pt-1 text-[11px] text-neutral-600 dark:text-neutral-400">
+          <div className="overflow-hidden border-t border-[var(--md-outline-variant)]/40 py-1 text-[11px] text-[var(--md-on-surface-variant)]">
             <div className="animate-sd-ticker gap-8">
               {[...gameState.newsTicker, ...gameState.newsTicker].map((item, idx) => (
                 <span key={`${item.id}_${idx}`} className="inline-flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-neutral-400">D{item.day}</span>
+                  <span className="font-mono text-[var(--md-outline)]">D{item.day}</span>
                   <span
                     className={
                       item.severity === 'critical'
-                        ? 'font-semibold text-red-600 dark:text-red-400'
+                        ? 'font-semibold text-[var(--md-error)]'
                         : item.severity === 'warning'
-                          ? 'font-medium text-amber-700 dark:text-amber-400'
+                          ? 'font-medium text-[var(--md-warning)]'
                           : ''
                     }
                   >
@@ -360,13 +464,13 @@ export default function App() {
           />
         </main>
 
-        {/* Bottom Hemicycle / Global Cure Strip */}
-        <div className="pb-[64px] lg:pb-0 shrink-0">
+        {/* Bottom Hemicycle / Global Cure Strip (clearance for mobile Bottom Nav Bar) */}
+        <div className="pb-[76px] lg:pb-0 shrink-0">
           <HemicycleBar state={gameState} />
         </div>
       </div>
 
-      {/* Mobile Touch Bottom Sheet */}
+      {/* Mobile M3 Bottom Navigation Bar + Bottom Sheet */}
       <MobileBottomSheet
         state={gameState}
         activeTab={activeTab}
@@ -414,8 +518,4 @@ export default function App() {
       <OfflineIndicator />
     </div>
   );
-}
-
-function onToggleMuteButton(fn: () => void) {
-  return () => fn();
 }

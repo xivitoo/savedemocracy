@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, Clock } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
 import { evaluateIdeologyShiftImpact } from '../engine/ideologyMath';
 import { ActiveEventState, IdeologyVector } from '../types/game';
 
@@ -26,14 +26,16 @@ export const EventModal: React.FC<EventModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="event-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] p-0 sm:p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto tactical-scroll rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 shadow-2xl">
+      <div className="w-full max-w-lg max-h-[88dvh] overflow-y-auto native-scroll rounded-t-[28px] sm:rounded-[28px] border border-[var(--md-outline-variant)]/70 bg-[var(--md-surface-container-low)] p-6 pb-8 sm:pb-6 shadow-2xl">
+        <div className="sm:hidden w-10 h-1.5 rounded-full bg-[var(--md-outline-variant)] mx-auto mb-4" />
+
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-xs font-mono tabular-nums font-semibold text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs font-mono tabular-nums font-semibold text-[var(--md-on-surface-variant)]">
               {isCrisis ? (
-                <span className="inline-flex items-center gap-1.5 text-red-600 dark:text-red-400">
+                <span className="inline-flex items-center gap-1.5 text-[var(--md-error)]">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   Evento de Crisis · Decisión inmediata
                 </span>
@@ -45,14 +47,14 @@ export const EventModal: React.FC<EventModalProps> = ({
             </p>
             <h2
               id="event-modal-title"
-              className="text-lg font-bold text-neutral-950 dark:text-neutral-100"
+              className="text-lg font-bold text-[var(--md-on-surface)]"
             >
               {event.title}
             </h2>
           </div>
 
           {remainingSeconds !== null && (
-            <div className="inline-flex items-center gap-1.5 font-mono tabular-nums text-sm font-bold text-red-600 dark:text-red-400 shrink-0">
+            <div className="inline-flex items-center gap-1.5 font-mono tabular-nums text-sm font-bold text-[var(--md-error)] shrink-0">
               <Clock className="w-4 h-4" />
               <span>{remainingSeconds}s</span>
             </div>
@@ -60,15 +62,15 @@ export const EventModal: React.FC<EventModalProps> = ({
         </div>
 
         {remainingSeconds !== null && (
-          <div className="mt-3 h-1.5 w-full rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+          <div className="mt-3 h-1.5 w-full rounded-full bg-[var(--md-surface-container-highest)] overflow-hidden">
             <div
-              className="h-full bg-red-600 transition-all duration-500"
+              className="h-full rounded-full bg-[var(--md-error)] transition-all duration-500"
               style={{ width: `${(remainingSeconds / totalSec) * 100}%` }}
             />
           </div>
         )}
 
-        <p className="mt-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="mt-4 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
           {event.description}
         </p>
 
@@ -87,37 +89,39 @@ export const EventModal: React.FC<EventModalProps> = ({
                 type="button"
                 disabled={!canAfford}
                 onClick={() => onSelectOption(opt.id)}
-                className="w-full min-h-[48px] text-left rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/80 p-3.5 hover:border-neutral-900 dark:hover:border-neutral-200 transition-colors disabled:opacity-45"
+                className="w-full min-h-[52px] text-left rounded-2xl border border-[var(--md-outline-variant)]/80 bg-[var(--md-surface-container-lowest)] p-4 hover:border-[var(--md-tertiary)] hover:bg-[var(--md-tertiary-container)]/35 md-transition disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+                  <span className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {opt.label}
                   </span>
                   {cost > 0 && (
-                    <span className="font-mono tabular-nums text-xs font-semibold text-neutral-700 dark:text-neutral-300 shrink-0">
+                    <span className="font-mono tabular-nums text-xs font-semibold text-[var(--md-tertiary)] shrink-0">
                       -{cost} CP
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs font-mono tabular-nums text-neutral-600 dark:text-neutral-400">
+                <p className="mt-1 text-xs font-mono tabular-nums text-[var(--md-on-surface-variant)]">
                   {opt.summary}
                 </p>
                 {(coherence?.verdict === 'contradiction' ||
                   coherence?.verdict === 'coherent' ||
                   opt.riskPercent !== undefined) && (
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono tabular-nums">
                     {coherence?.verdict === 'contradiction' && (
-                      <span className="text-amber-600 dark:text-amber-400 font-semibold">
-                        ⚠ Bandazo en {coherence.contradictionAxes.join('/')} ({coherence.cohesionDelta}% Cohesión, {coherence.voteDelta}% voto)
+                      <span className="inline-flex items-center gap-1 text-[var(--md-warning)] font-semibold">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        Bandazo en {coherence.contradictionAxes.join('/')} ({coherence.cohesionDelta}% Cohesión, {coherence.voteDelta}% voto)
                       </span>
                     )}
                     {coherence?.verdict === 'coherent' && (
-                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                        ✓ Coherencia programática (+0.45% voto, +3% Cohesión)
+                      <span className="inline-flex items-center gap-1 text-[var(--md-success)] font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        Coherencia programática (+0.45% voto, +3% Cohesión)
                       </span>
                     )}
                     {opt.riskPercent !== undefined && (
-                      <span className="text-red-600 dark:text-red-400">
+                      <span className="text-[var(--md-error)] font-medium">
                         Riesgo de fallo: {opt.riskPercent}%
                       </span>
                     )}

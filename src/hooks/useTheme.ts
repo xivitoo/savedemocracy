@@ -2,7 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_KEY = 'sd_theme';
+const THEME_KEY = 'xiviot-theme';
+const LIGHT_THEME_COLOR = '#f4fbf9';
+const DARK_THEME_COLOR = '#0e1514';
+
+function syncMetaThemeColor(theme: ThemeMode) {
+  if (typeof document === 'undefined') return;
+  const color = theme === 'dark' ? DARK_THEME_COLOR : LIGHT_THEME_COLOR;
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  metas.forEach((meta) => {
+    meta.setAttribute('content', color);
+  });
+}
 
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -32,6 +43,7 @@ export function useTheme() {
     } else {
       root.classList.remove('dark');
     }
+    syncMetaThemeColor(theme);
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {

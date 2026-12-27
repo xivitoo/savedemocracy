@@ -1,11 +1,16 @@
-import React, { useRef, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ChevronDown,
+  EyeOff,
+  GitBranch,
+  ScrollText,
+  Users,
+  X,
+} from 'lucide-react';
 import { GameState, SidebarTab } from '../types/game';
 import { KofiFooterButton } from './KofiSupport';
 import { PwaInstallButton } from './PwaControls';
 import { TacticalTabs } from './TacticalTabs';
-
-type SheetSnap = 'peek' | 'half' | 'full';
 
 interface MobileBottomSheetProps {
   state: GameState;
@@ -16,12 +21,6 @@ interface MobileBottomSheetProps {
   onOpenSaveModal: () => void;
 }
 
-const SNAP_HEIGHTS: Record<SheetSnap, string> = {
-  peek: 'h-[64px]',
-  half: 'h-[52dvh]',
-  full: 'h-[86dvh]',
-};
-
 export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
   state,
   activeTab,
@@ -30,13 +29,39 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
   onCovertAction,
   onOpenSaveModal,
 }) => {
-  const [snap, setSnap] = useState<SheetSnap>('peek');
+  const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const touchStartYRef = useRef<number | null>(null);
 
-  const cycleSnap = () => {
-    setSnap((prev) =>
-      prev === 'peek' ? 'half' : prev === 'half' ? 'full' : 'peek'
-    );
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  const navItems: Array<{
+    id: SidebarTab;
+    label: string;
+    icon: typeof GitBranch;
+  }> = [
+    { id: 'tech', label: 'Árbol', icon: GitBranch },
+    { id: 'parties', label: state.act === 1 ? 'Partidos' : 'Bloques', icon: Users },
+    { id: 'covert', label: 'Cloacas', icon: EyeOff },
+    { id: 'log', label: 'Registro', icon: ScrollText },
+  ];
+
+  const handleNavClick = (tab: SidebarTab) => {
+    if (isOpen && activeTab === tab) {
+      setIsOpen(false);
+      return;
+    }
+    onTabChange(tab);
+    setIsOpen(true);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -49,73 +74,137 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
     const delta = touchStartYRef.current - endY;
     touchStartYRef.current = null;
     if (delta > 35) {
-      setSnap((prev) => (prev === 'peek' ? 'half' : 'full'));
+      setIsExpanded(true);
     } else if (delta < -35) {
-      setSnap((prev) => (prev === 'full' ? 'half' : 'peek'));
+      if (isExpanded) setIsExpanded(false);
+      else setIsOpen(false);
     }
   };
 
+  const activeLabel = navItems.find((n) => n.id === activeTab)?.label ?? 'Operaciones';
+
   return (
-    <section
-      aria-label="Panel operativo móvil"
-      className={`lg:hidden fixed bottom-0 left-0 right-0 z-30 rounded-t-2xl border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-2xl transition-all duration-200 flex flex-col pb-safe ${SNAP_HEIGHTS[snap]}`}
-    >
-      {/* Drag / Tap Header */}
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="px-4 py-2 flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 shrink-0"
-      >
-        <button
-          type="button"
-          onClick={cycleSnap}
-          className="min-h-[44px] flex-1 flex items-center gap-3 text-left"
-          aria-label="Desplegar o contraer panel operativo"
-        >
-          <span className="w-8 h-1 rounded-full bg-neutral-300 dark:bg-neutral-700 shrink-0" />
-          <span className="text-xs font-semibold text-neutral-950 dark:text-neutral-100 truncate">
-            {snap === 'peek'
-              ? 'Operaciones · Toca para abrir panel'
-              : `Panel Operativo · ${state.countryName}`}
-          </span>
-        </button>
+    <div className="lg:hidden">
+      {/* Scrim when mobile sheet is open */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-30 bg-[var(--md-scrim)] md-transition"
+        />
+      )}
 
-        <button
-          type="button"
-          onClick={cycleSnap}
-          aria-label={snap === 'full' ? 'Contraer panel' : 'Expandir panel'}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-neutral-700 dark:text-neutral-300"
+      {/* M3 Bottom Sheet Drawer */}
+      {isOpen && (
+        <section
+          aria-label={`Panel ${activeLabel}`}
+          className={`fixed bottom-[76px] left-0 right-0 z-40 rounded-t-[28px] bg-[var(--md-surface-container-low)] border-t border-[var(--md-outline-variant)]/70 shadow-2xl flex flex-col md-transition ${
+            isExpanded ? 'h-[80dvh]' : 'h-[56dvh]'
+          }`}
         >
-          {snap === 'full' ? (
-            <ChevronDown className="w-4 h-4" />
-          ) : (
-            <ChevronUp className="w-4 h-4" />
-          )}
-        </button>
-      </div>
+          {/* Sheet Drag Handle & Header */}
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="px-4 pt-2.5 pb-2 flex flex-col items-center gap-1.5 border-b border-[var(--md-outline-variant)]/50 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setIsExpanded((v) => !v)}
+              aria-label={isExpanded ? 'Reducir altura del panel' : 'Ampliar altura del panel'}
+              className="w-10 h-1.5 rounded-full bg-[var(--md-outline-variant)]"
+            />
+            <div className="w-full flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-[var(--md-on-surface)] truncate">
+                  {activeLabel} · {state.countryName}
+                </h2>
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsExpanded((v) => !v)}
+                  aria-label={isExpanded ? 'Reducir panel' : 'Expandir panel'}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)]"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 md-transition ${isExpanded ? '' : 'rotate-180'}`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Cerrar panel operativo"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
 
-      {snap !== 'peek' && (
-        <div className="flex-1 min-h-0 flex flex-col">
           <div className="flex-1 min-h-0 flex flex-col">
             <TacticalTabs
               state={state}
               activeTab={activeTab}
-              onTabChange={(t) => {
-                onTabChange(t);
-              }}
+              onTabChange={onTabChange}
               onUnlockTech={onUnlockTech}
               onCovertAction={onCovertAction}
               onOpenSaveModal={onOpenSaveModal}
+              hideTabBar
             />
           </div>
-          <div className="px-4 py-2 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-2 shrink-0">
+
+          <div className="px-4 py-2 border-t border-[var(--md-outline-variant)]/50 bg-[var(--md-surface-container)] flex items-center justify-between gap-2 shrink-0">
             <PwaInstallButton compact />
             <div className="ml-auto">
               <KofiFooterButton compact />
             </div>
           </div>
-        </div>
+        </section>
       )}
-    </section>
+
+      {/* M3 Bottom Navigation Bar */}
+      <nav
+        aria-label="Navegación operativa móvil"
+        className="fixed bottom-0 left-0 right-0 z-40 pb-safe bg-[var(--md-surface-container-low)] border-t border-[var(--md-outline-variant)]/70"
+      >
+        <div className="h-[76px] px-2 grid grid-cols-4 items-center">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id && isOpen;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                aria-expanded={isActive}
+                className="min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+              >
+                <span
+                  className={`w-16 h-8 rounded-full flex items-center justify-center md-transition ${
+                    isActive
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+                      : 'text-[var(--md-on-surface-variant)]'
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span
+                  className={`text-[11px] leading-none ${
+                    isActive
+                      ? 'text-[var(--md-on-surface)] font-semibold'
+                      : 'text-[var(--md-on-surface-variant)] font-medium'
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
   );
 };

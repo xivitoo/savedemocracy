@@ -25,8 +25,8 @@ function buildManifest(basePath: string) {
       scope,
       display: 'standalone',
       orientation: 'any',
-      theme_color: '#0f0f0f',
-      background_color: '#fafafa',
+      theme_color: '#f4fbf9',
+      background_color: '#0e1514',
       categories: ['games', 'strategy', 'simulation'],
       icons: [
         {
@@ -72,7 +72,7 @@ export default defineConfig(({mode}) => {
         name: 'dynamic-pwa-manifest',
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
-            if (req.url && req.url.endsWith('manifest.webmanifest')) {
+            if (req.url && req.url.endsWith('manifest.json')) {
               res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
               res.end(buildManifest(normalizedBase));
               return;
@@ -85,7 +85,7 @@ export default defineConfig(({mode}) => {
           const distDir = path.resolve(__dirname, 'dist');
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(
-              path.join(distDir, 'manifest.webmanifest'),
+              path.join(distDir, 'manifest.json'),
               buildManifest(normalizedBase),
               'utf-8'
             );

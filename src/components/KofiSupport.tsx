@@ -7,6 +7,8 @@ export const KofiCupIcon: React.FC<{ className?: string }> = ({
   className = 'w-4 h-4 shrink-0',
 }) => (
   <svg
+    width={16}
+    height={16}
     viewBox="0 0 24 24"
     fill="currentColor"
     aria-hidden="true"
@@ -23,8 +25,8 @@ export const KofiFooterButton: React.FC<{ compact?: boolean }> = ({
     href={KOFI_URL}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 font-medium hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 min-h-[44px] ${
-      compact ? 'px-3 text-xs' : 'px-4 text-sm'
+    className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] font-semibold hover:opacity-90 md-transition whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
+      compact ? 'px-4 text-xs' : 'px-5 text-sm'
     }`}
     aria-label="Apoyar el proyecto con una Donación en Ko-fi"
   >
@@ -48,14 +50,14 @@ export const KofiFloatingToast: React.FC<KofiFloatingToastProps> = ({
     <aside
       role="dialog"
       aria-label="Apoya el desarrollo de Save Democracy by XivIoT"
-      className="fixed bottom-4 right-4 z-50 w-[min(360px,calc(100vw-2rem))] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 shadow-xl"
+      className="fixed bottom-24 lg:bottom-4 right-4 z-50 w-[min(360px,calc(100vw-2rem))] rounded-[24px] border border-[var(--md-outline-variant)]/80 bg-[var(--md-surface-container-low)] p-5 shadow-xl"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+          <p className="text-sm font-bold text-[var(--md-on-surface)]">
             ¿Disfrutando de Save Democracy?
           </p>
-          <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
             Proyecto independiente y sin anuncios de XivIoT. Tu apoyo ayuda a mantener nuevos escenarios y eventos.
           </p>
         </div>
@@ -63,16 +65,16 @@ export const KofiFloatingToast: React.FC<KofiFloatingToastProps> = ({
           type="button"
           onClick={onDismiss}
           aria-label="Cerrar aviso de donación"
-          className="min-h-[44px] min-w-[44px] -mt-2 -mr-2 flex items-center justify-center rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
+          className="min-h-[44px] min-w-[44px] -mt-2 -mr-2 flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-2">
+      <div className="mt-4 flex items-center justify-end gap-2">
         <button
           type="button"
           onClick={onDismiss}
-          className="min-h-[44px] px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap"
+          className="min-h-[44px] px-4 rounded-full border border-[var(--md-outline-variant)] text-xs font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition whitespace-nowrap"
         >
           Ahora no
         </button>
@@ -81,7 +83,7 @@ export const KofiFloatingToast: React.FC<KofiFloatingToastProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onDismiss}
-          className="min-h-[44px] px-4 rounded-lg bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity whitespace-nowrap"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)] text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 md-transition whitespace-nowrap"
         >
           <KofiCupIcon className="w-4 h-4" />
           <span>Donación</span>

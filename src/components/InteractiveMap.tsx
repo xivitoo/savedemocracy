@@ -390,7 +390,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       pane: 'regionsPane',
       style: () => ({
         renderer,
-        color: theme === 'dark' ? '#e5e5e5' : '#171717',
+        color: theme === 'dark' ? '#dde4e2' : '#161d1c',
         weight: 1.15,
         opacity: 0.78,
         fillColor: '#64748b',
@@ -679,7 +679,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         btn.title = `${b.label} (+${b.cpReward} CP, +${b.voteReward}% voto)`;
         btn.setAttribute('aria-label', `Recoger oportunidad: ${b.label}`);
         btn.className =
-          'w-11 h-11 rounded-full bg-amber-400 hover:bg-amber-300 border-2 border-neutral-950 shadow-lg flex items-center justify-center animate-sd-bubble cursor-pointer';
+          'w-11 h-11 rounded-full bg-[var(--md-warning-container)] hover:brightness-95 border-2 border-[var(--md-on-warning-container)] shadow-lg flex items-center justify-center animate-sd-bubble cursor-pointer';
         btn.innerHTML = getBubbleSvgMarkup(b);
         btn.addEventListener('click', (ev) => {
           ev.stopPropagation();
@@ -725,7 +725,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   return (
     <div
       ref={wrapperRef}
-      className="relative flex-1 w-full h-full overflow-hidden bg-neutral-100 dark:bg-[#0e1319] select-none isolate"
+      className="relative flex-1 w-full h-full overflow-hidden bg-[var(--md-surface-container-low)] select-none isolate"
     >
       {/* Real CartoDB + Leaflet GeoJSON Map */}
       <div
@@ -740,8 +740,8 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
       {/* Top-Left Party Color Conquest Legend & Overseas Quick Focus */}
       <div className="pointer-events-auto absolute top-3 left-3 z-20 flex flex-col gap-2 max-w-[calc(100%-5.5rem)]">
-        <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm px-2.5 py-2 shadow-sm">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
+        <div className="rounded-2xl border border-[var(--md-outline-variant)]/80 md-bar-glass px-3 py-2 shadow-sm">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--md-on-surface-variant)] mb-1">
             {state.act === 1
               ? 'Conquista Territorial por Partido'
               : 'Avance del Partido Total'}
@@ -751,30 +751,30 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               topLegendParties.map((p) => (
                 <span
                   key={p.id}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-800 dark:text-neutral-200"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--md-on-surface)]"
                 >
                   <span
-                    className="w-2.5 h-2.5 rounded-xs shrink-0 border border-black/20 dark:border-white/20"
+                    className="w-2.5 h-2.5 rounded-full shrink-0 border border-[var(--md-on-surface)]/25"
                     style={{ backgroundColor: p.color }}
                   />
                   <span className={p.isPlayer ? 'font-bold underline decoration-2' : ''}>
                     {p.shortName}
                   </span>
-                  <span className="font-mono tabular-nums text-[10px] text-neutral-500 dark:text-neutral-400">
+                  <span className="font-mono tabular-nums text-[10px] text-[var(--md-on-surface-variant)]">
                     {p.voteShare.toFixed(0)}%
                   </span>
                 </span>
               ))
             ) : (
               <>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-neutral-900 dark:text-neutral-100">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--md-on-surface)]">
                   <span
-                    className="w-2.5 h-2.5 rounded-xs shrink-0"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: playerColor }}
                   />
                   <span>{state.totalPartyName ?? 'Partido Total'}</span>
                 </span>
-                <span className="text-[10px] text-neutral-500 dark:text-neutral-400">
+                <span className="text-[10px] text-[var(--md-on-surface-variant)]">
                   absorbe bloques locales
                 </span>
               </>
@@ -783,7 +783,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         </div>
 
         {quickFocuses && (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {quickFocuses.map((f) => {
               const isAct = activeFocusId === f.id;
               return (
@@ -791,10 +791,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                   key={f.id}
                   type="button"
                   onClick={() => handleSelectFocus(f)}
-                  className={`min-h-[32px] px-2.5 rounded-md border text-[11px] font-semibold shadow-xs transition-colors ${
+                  className={`min-h-[36px] px-3 rounded-full border text-[11px] font-semibold shadow-xs md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                     isAct
-                      ? 'bg-neutral-950 text-white border-neutral-950 dark:bg-neutral-100 dark:text-neutral-950 dark:border-neutral-100'
-                      : 'bg-white/90 dark:bg-neutral-900/90 border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                      ? 'bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)] border-[var(--md-tertiary)]'
+                      : 'md-bar-glass border-[var(--md-outline-variant)] text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]'
                   }`}
                 >
                   {f.label}
@@ -811,7 +811,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           type="button"
           onClick={handleZoomIn}
           aria-label="Acercar mapa"
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 text-neutral-800 dark:text-neutral-200 shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-[var(--md-outline-variant)] md-bar-glass text-[var(--md-on-surface)] shadow-sm hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -819,7 +819,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           type="button"
           onClick={handleZoomOut}
           aria-label="Alejar mapa"
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 text-neutral-800 dark:text-neutral-200 shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-[var(--md-outline-variant)] md-bar-glass text-[var(--md-on-surface)] shadow-sm hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
         >
           <Minus className="w-4 h-4" />
         </button>
@@ -827,7 +827,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           type="button"
           onClick={handleResetView}
           aria-label="Restablecer vista del mapa"
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 text-neutral-800 dark:text-neutral-200 shadow-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-[var(--md-outline-variant)] md-bar-glass text-[var(--md-on-surface)] shadow-sm hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
@@ -846,26 +846,26 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               Math.max(12, (wrapperRef.current?.clientHeight ?? 480) - 180)
             ),
           }}
-          className="pointer-events-none absolute z-30 w-68 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm p-3 shadow-lg"
+          className="pointer-events-none absolute z-30 w-68 rounded-2xl border border-[var(--md-outline-variant)] md-bar-glass p-3.5 shadow-lg"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-neutral-950 dark:text-neutral-100 truncate">
+              <p className="text-xs font-bold text-[var(--md-on-surface)] truncate">
                 {hoveredInfo.title}
               </p>
-              <p className="text-[11px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
+              <p className="text-[11px] font-mono tabular-nums text-[var(--md-on-surface-variant)]">
                 {hoveredInfo.subtitle}
               </p>
             </div>
-            <span className="text-[10px] font-semibold text-neutral-700 dark:text-neutral-300 inline-flex items-center gap-1 shrink-0">
+            <span className="text-[10px] font-semibold text-[var(--md-on-surface-variant)] inline-flex items-center gap-1 shrink-0">
               {hoveredInfo.stateLabel.includes('Lawfare') && (
-                <Gavel className="w-3 h-3 text-red-500" />
+                <Gavel className="w-3 h-3 text-[var(--md-error)]" />
               )}
               {hoveredInfo.stateLabel.includes('Censura') && (
-                <ShieldAlert className="w-3 h-3 text-amber-500" />
+                <ShieldAlert className="w-3 h-3 text-[var(--md-warning)]" />
               )}
               {hoveredInfo.stateLabel.includes('HQ') && (
-                <Crown className="w-3 h-3 text-amber-500" />
+                <Crown className="w-3 h-3 text-[var(--md-warning)]" />
               )}
               {hoveredInfo.stateLabel}
             </span>
@@ -874,22 +874,22 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           {/* Live Color Tug-of-War Bar */}
           <div className="mt-2.5 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
-              <span className="inline-flex items-center gap-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <span className="inline-flex items-center gap-1 font-semibold text-[var(--md-on-surface)]">
                 <span
-                  className="w-2 h-2 rounded-xs"
+                  className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: hoveredInfo.playerColor }}
                 />
                 {hoveredInfo.playerLabel}: {hoveredInfo.playerShare.toFixed(1)}%
               </span>
-              <span className="inline-flex items-center gap-1 text-neutral-600 dark:text-neutral-300">
+              <span className="inline-flex items-center gap-1 text-[var(--md-on-surface-variant)]">
                 {hoveredInfo.rivalLabel}: {hoveredInfo.rivalShare.toFixed(1)}%
                 <span
-                  className="w-2 h-2 rounded-xs"
+                  className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: hoveredInfo.rivalColor }}
                 />
               </span>
             </div>
-            <div className="h-2 w-full rounded-full overflow-hidden flex bg-neutral-200 dark:bg-neutral-800">
+            <div className="h-2 w-full rounded-full overflow-hidden flex bg-[var(--md-surface-container-highest)]">
               <div
                 className="h-full transition-all duration-200"
                 style={{
@@ -909,7 +909,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
             </div>
           </div>
 
-          <div className="mt-2 space-y-1 border-t border-neutral-200 dark:border-neutral-800 pt-1.5 text-[11px] text-neutral-700 dark:text-neutral-300 font-mono tabular-nums">
+          <div className="mt-2 space-y-1 border-t border-[var(--md-outline-variant)]/60 pt-1.5 text-[11px] text-[var(--md-on-surface-variant)] font-mono tabular-nums">
             {hoveredInfo.metrics.map((m) => (
               <p key={m}>{m}</p>
             ))}

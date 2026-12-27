@@ -50,21 +50,27 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] p-0 sm:p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-xl rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 shadow-2xl max-h-[90dvh] overflow-y-auto tactical-scroll">
-        <div className="flex items-center gap-2.5">
+      <div className="w-full max-w-xl rounded-t-[28px] sm:rounded-[28px] border border-[var(--md-outline-variant)]/70 bg-[var(--md-surface-container-low)] p-6 pb-8 sm:pb-6 shadow-2xl max-h-[90dvh] overflow-y-auto native-scroll">
+        <div className="sm:hidden w-10 h-1.5 rounded-full bg-[var(--md-outline-variant)] mx-auto mb-4" />
+
+        <div className="flex items-center gap-3">
           {isVictory ? (
-            <Award className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <span className="w-11 h-11 rounded-2xl bg-[var(--md-success-container)] text-[var(--md-on-success-container)] flex items-center justify-center shrink-0">
+              <Award className="w-6 h-6" />
+            </span>
           ) : (
-            <ShieldX className="w-6 h-6 text-red-600 dark:text-red-400" />
+            <span className="w-11 h-11 rounded-2xl bg-[var(--md-error-container)] text-[var(--md-on-error-container)] flex items-center justify-center shrink-0">
+              <ShieldX className="w-6 h-6" />
+            </span>
           )}
-          <h2 className="text-xl font-bold text-neutral-950 dark:text-neutral-100">
+          <h2 className="text-xl font-bold text-[var(--md-on-surface)]">
             {isVictory ? 'Victoria Total: Hegemonía Global' : defeatInfo.title}
           </h2>
         </div>
 
-        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
           {isVictory
             ? `${state.totalPartyName ?? 'El Partido Total'} ha consolidado el control de ${calculateGlobalInfluence(state).toFixed(1)}% de la influencia mundial en ${state.day} días.`
             : defeatInfo.detail}
@@ -74,7 +80,7 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
           {[
             { label: 'Días simulados', val: `${state.day}d` },
             { label: 'Acto alcanzado', val: `Acto ${state.act}` },
-            { label: 'Pico de voto Acto I', val: `${state.stats.peakVoteShare.toFixed(1)}%` },
+            { label: 'Pico voto Acto I', val: `${state.stats.peakVoteShare.toFixed(1)}%` },
             { label: 'Nodos activados', val: `${state.stats.totalNodesUnlocked}` },
             { label: 'Eventos resueltos', val: `${state.stats.totalEventsResolved}` },
             { label: 'Burbujas recogidas', val: `${state.stats.totalBubblesCollected}` },
@@ -84,12 +90,12 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/70 p-2.5"
+              className="rounded-2xl border border-[var(--md-outline-variant)]/60 bg-[var(--md-surface-container-lowest)] p-3"
             >
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                 {stat.label}
               </p>
-              <p className="mt-0.5 text-sm font-bold text-neutral-950 dark:text-neutral-100">
+              <p className="mt-0.5 text-sm font-bold text-[var(--md-on-surface)]">
                 {stat.val}
               </p>
             </div>
@@ -100,14 +106,14 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
           <button
             type="button"
             onClick={onExportJson}
-            className="min-h-[44px] px-4 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            className="min-h-[44px] px-4 rounded-full border border-[var(--md-outline)] text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition"
           >
             Exportar resumen JSON
           </button>
           <button
             type="button"
             onClick={onRestart}
-            className="min-h-[44px] px-5 rounded-lg bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90"
+            className="min-h-[44px] px-5 rounded-full bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)] text-xs font-bold inline-flex items-center gap-2 hover:opacity-90 md-transition"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Nueva Campaña</span>

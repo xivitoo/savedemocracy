@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Award,
   FileJson,
   Info,
@@ -47,7 +48,7 @@ const COLOR_PRESETS = [
   '#059669',
   '#7C3AED',
   '#D97706',
-  '#0D9488',
+  '#006a6a',
 ];
 
 const GROUP_LABELS: Array<{ id: CountryGroup; label: string }> = [
@@ -237,22 +238,26 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-neutral-50 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
-      {/* Top Bar */}
-      <header className="border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-4 sm:px-6 py-3">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="min-h-dvh flex flex-col bg-[var(--md-surface)] text-[var(--md-on-surface)]">
+      {/* Compact Sticky Glass Top App Bar */}
+      <header className="sticky top-0 z-30 pt-safe md-bar-glass border-b border-[var(--md-outline-variant)]/70 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <a
               href="https://xiviot.com/"
-              className="min-h-[44px] px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-800 dark:text-neutral-200 inline-flex items-center gap-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3 rounded-full border border-[var(--md-outline-variant)] text-xs font-semibold text-[var(--md-on-surface)] inline-flex items-center gap-1.5 hover:bg-[var(--md-surface-container-high)] md-transition whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
-              <span>← Volver a la Suite</span>
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Suite XivIoT</span>
+              <span className="sm:hidden">Suite</span>
             </a>
-            <div className="hidden sm:flex items-center gap-2.5 min-w-0">
+            <div className="hidden md:flex items-center gap-2.5 min-w-0">
               <img
                 src={logoSrc}
+                width={32}
+                height={32}
                 alt="Logotipo Save Democracy by XivIoT"
-                className="w-8 h-8 rounded-md object-cover border border-neutral-200 dark:border-neutral-700 shrink-0"
+                className="w-8 h-8 rounded-lg object-cover border border-[var(--md-outline-variant)] shrink-0"
               />
               <span className="text-sm font-bold tracking-tight truncate">
                 Save Democracy by XivIoT
@@ -260,22 +265,22 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <PwaInstallButton compact />
             <button
               type="button"
               onClick={onOpenImportModal}
               aria-label="Importar JSON o paquete comunitario"
-              className="min-h-[44px] px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 whitespace-nowrap"
+              className="min-h-[44px] px-3.5 rounded-full border border-[var(--md-outline-variant)] text-xs font-medium text-[var(--md-on-surface)] inline-flex items-center gap-1.5 hover:bg-[var(--md-surface-container-high)] md-transition whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
-              <FileJson className="w-4 h-4" />
+              <FileJson className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Importar JSON</span>
             </button>
             <button
               type="button"
               onClick={onToggleMute}
               aria-label={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
@@ -283,7 +288,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label="Cambiar tema claro u oscuro"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -292,71 +297,70 @@ export const StartScreen: React.FC<StartScreenProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Column: Hero, Fiction Notice & Scenario Briefing */}
         <section className="lg:col-span-5 space-y-5">
+          {/* M3 Hero Surface */}
+          <div className="rounded-[28px] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] p-6 space-y-4">
+            <div className="flex items-center gap-4">
+              <img
+                src={logoSrc}
+                width={64}
+                height={64}
+                alt="Emblema Save Democracy by XivIoT"
+                className="w-16 h-16 rounded-2xl object-cover border border-[var(--md-on-tertiary-container)]/15 shrink-0"
+              />
+              <div className="min-w-0">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance leading-tight">
+                  Save Democracy
+                </h1>
+                <p className="mt-1 text-xs font-mono opacity-85">
+                  24 países · Acto I Nacional · Acto II Global
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm leading-relaxed opacity-90">
+              Funda tu fuerza desde la Ciudad Cero, desplaza tu vector ideológico 6D y resiste los contraataques rivales. Conquista el parlamento nacional y lidera la expansión por 20 bloques mundiales antes de que La Cura Democrática te detenga.
+            </p>
+
+            {savedExists && (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={onResumeSaved}
+                  className="w-full min-h-[48px] px-5 rounded-full bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Reanudar Campaña Guardada</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           {/* Mandatory Fiction & Non-Indoctrination Disclaimer */}
           <div
             role="note"
-            className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 space-y-1.5"
+            className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/70 p-4 space-y-1.5"
           >
-            <p className="text-xs font-bold text-neutral-950 dark:text-neutral-100 inline-flex items-center gap-1.5">
-              <Info className="w-4 h-4 shrink-0" />
+            <p className="text-xs font-bold text-[var(--md-on-surface)] inline-flex items-center gap-1.5">
+              <Info className="w-4 h-4 text-[var(--md-primary)] shrink-0" />
               <span>Aviso de Ficción y Neutralidad Política</span>
             </p>
-            <p className="text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
               Este es un <strong>juego puramente ficticio y satírico, sin afiliación política ni ideológica ninguna</strong>. No busca adoctrinar ni promover ninguna postura real; todas las siglas y nombres de líderes incluidos por defecto están modificados de forma satírica y sin logotipos. <strong>Disfrutar con responsabilidad.</strong>
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <img
-              src={logoSrc}
-              alt="Emblema Save Democracy by XivIoT"
-              className="w-16 h-16 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 shadow-sm shrink-0"
-            />
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance">
-                Save Democracy by XivIoT
-              </h1>
-              <p className="mt-1 text-xs font-mono text-neutral-600 dark:text-neutral-400">
-                24 países completos · Acto I Nacional y Acto II Global
-              </p>
-            </div>
-          </div>
-
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Funda una fuerza política desde su Ciudad Cero, desplaza tu vector ideológico para captar escaños y resiste los contraataques de la oposición. Al conquistar el parlamento nacional, refunda el Estado como Partido Total y expande tu bloque por 20 regiones mundiales antes de que La Cura Democrática te detenga.
-          </p>
-
-          {savedExists && (
-            <div className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold">Campaña guardada disponible</p>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                  Autoguardado local listo para reanudar al instante.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onResumeSaved}
-                className="min-h-[44px] px-4 rounded-lg bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 whitespace-nowrap shrink-0"
-              >
-                <RotateCcw className="w-4 h-4" />
-                <span>Reanudar</span>
-              </button>
-            </div>
-          )}
-
           {/* Community Pack Status Hint */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 flex items-center justify-between gap-3">
+          <div className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/70 p-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-neutral-950 dark:text-neutral-100">
+              <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                 {communityPack
                   ? 'Modo Comunidad activo (nombres reales sin logos)'
-                  : 'Modo Satírico Ficticio activo (por defecto)'}
+                  : 'Modo Satírico Ficticio activo'}
               </p>
-              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5">
+              <p className="text-[11px] text-[var(--md-on-surface-variant)] mt-0.5 leading-relaxed">
                 {communityPack
                   ? communityPack.attribution
                   : 'Puedes activar el paquete de nombres reales de la comunidad en Importar JSON.'}
@@ -365,33 +369,33 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             <button
               type="button"
               onClick={onOpenImportModal}
-              className="min-h-[44px] px-3 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800 shrink-0 whitespace-nowrap"
+              className="min-h-[44px] px-4 rounded-full border border-[var(--md-outline)] text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               Configurar
             </button>
           </div>
 
           {/* Meta & Achievements */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5">
-                <Award className="w-4 h-4" />
+          <div className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/70 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[var(--md-on-surface)]">
+                <Award className="w-4 h-4 text-[var(--md-tertiary)]" />
                 Historial de Campañas
               </span>
-              <span className="font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
-                {meta.gamesPlayed} jugadas · {meta.act1Wins} Acto I · {meta.act2Wins} Acto II
+              <span className="font-mono tabular-nums text-[var(--md-on-surface-variant)]">
+                {meta.gamesPlayed} jug. · {meta.act1Wins} Acto I · {meta.act2Wins} Acto II
               </span>
             </div>
             {meta.achievements.length > 0 ? (
               <div className="space-y-1.5 text-xs">
                 {meta.achievements.map((a) => (
-                  <p key={a.id} className="text-neutral-700 dark:text-neutral-300">
-                    <span className="font-semibold">{a.title}</span> — {a.description}
+                  <p key={a.id} className="text-[var(--md-on-surface-variant)]">
+                    <span className="font-semibold text-[var(--md-on-surface)]">{a.title}</span> — {a.description}
                   </p>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 Aún no hay hitos desbloqueados. Gana el Acto I o completa la hegemonía global para registrar logros locales.
               </p>
             )}
@@ -401,18 +405,16 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         {/* Right Column: Campaign Setup Form */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 space-y-5"
+          className="lg:col-span-7 rounded-[28px] bg-[var(--md-surface-container-lowest)] border border-[var(--md-outline-variant)]/70 p-5 sm:p-6 space-y-6"
         >
           {/* Country Selection */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                1. Escenario Nacional (Acto I · 24 países)
-              </p>
-            </div>
+            <p className="text-xs font-bold text-[var(--md-on-surface)]">
+              1. Escenario Nacional (Acto I · 24 países)
+            </p>
 
-            {/* Region Group Switcher */}
-            <div className="grid grid-cols-3 gap-1.5">
+            {/* Region Group Segmented Control */}
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-full bg-[var(--md-surface-container)]">
               {GROUP_LABELS.map((g) => {
                 const isGroupActive = selectedGroup === g.id;
                 return (
@@ -420,10 +422,10 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                     key={g.id}
                     type="button"
                     onClick={() => handleGroupSwitch(g.id)}
-                    className={`min-h-[44px] px-2 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`min-h-[44px] px-2 rounded-full text-xs font-semibold md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                       isGroupActive
-                        ? 'bg-neutral-950 text-white border-neutral-950 dark:bg-neutral-100 dark:text-neutral-950 dark:border-neutral-100'
-                        : 'border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)]'
+                        : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                     }`}
                   >
                     {g.label}
@@ -433,7 +435,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             </div>
 
             {/* Country Cards Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-56 overflow-y-auto tactical-scroll pr-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-56 overflow-y-auto md-scrollbar pr-1">
               {groupCountries.map((c) => {
                 const active = countryId === c.id;
                 return (
@@ -441,15 +443,15 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectCountry(c.id)}
-                    className={`min-h-[48px] text-left rounded-lg border p-2.5 transition-colors ${
+                    className={`min-h-[52px] text-left rounded-2xl border p-3 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                       active
-                        ? 'border-neutral-950 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800'
-                        : 'border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50'
+                        ? 'border-[var(--md-tertiary)] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)]'
+                        : 'border-[var(--md-outline-variant)]/70 bg-[var(--md-surface-container-low)] hover:bg-[var(--md-surface-container)]'
                     }`}
                   >
                     <p className="text-xs font-bold truncate">{c.name}</p>
-                    <p className="mt-0.5 text-[11px] font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
-                      {c.regions.length} distritos · {c.totalSeats} esc.
+                    <p className="mt-0.5 text-[11px] font-mono tabular-nums opacity-75">
+                      {c.regions.length} distr. · {c.totalSeats} esc.
                     </p>
                   </button>
                 );
@@ -457,21 +459,21 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             </div>
 
             {/* Selected Country Details + Rival Parties Preview (Text only, NO logos) */}
-            <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 p-3 space-y-2">
-              <p className="text-xs text-neutral-700 dark:text-neutral-300">
+            <div className="rounded-2xl bg-[var(--md-surface-container-low)] p-3.5 space-y-2">
+              <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
                 {selectedCountry.description}
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-neutral-600 dark:text-neutral-400">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--md-on-surface-variant)]">
                 {selectedCountry.parties
                   .filter((p) => !p.isAbstention)
                   .slice(0, 5)
                   .map((p) => (
                     <span key={p.id} className="inline-flex items-center gap-1.5">
                       <span
-                        className="w-2 h-2 rounded-xs shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: p.color }}
                       />
-                      <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                      <span className="font-semibold text-[var(--md-on-surface)]">
                         {p.shortName}
                       </span>
                       {p.leaderName && <span>({p.leaderName})</span>}
@@ -486,7 +488,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             <div className="sm:col-span-8">
               <label
                 htmlFor="party-name"
-                className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1"
+                className="block text-xs font-bold text-[var(--md-on-surface)] mb-1.5"
               >
                 2. Nombre de tu Partido
               </label>
@@ -497,13 +499,13 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 required
                 value={partyName}
                 onChange={(e) => setPartyName(e.target.value)}
-                className="w-full min-h-[44px] rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 px-3 text-sm"
+                className="w-full min-h-[48px] rounded-2xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-4 text-sm text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]"
               />
             </div>
             <div className="sm:col-span-4">
               <label
                 htmlFor="party-short"
-                className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1"
+                className="block text-xs font-bold text-[var(--md-on-surface)] mb-1.5"
               >
                 Siglas
               </label>
@@ -514,27 +516,27 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 required
                 value={shortName}
                 onChange={(e) => setShortName(e.target.value.toUpperCase())}
-                className="w-full min-h-[44px] rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 px-3 font-mono text-sm uppercase"
+                className="w-full min-h-[48px] rounded-2xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-4 font-mono text-sm uppercase text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]"
               />
             </div>
           </div>
 
           {/* Tactical Color */}
           <div>
-            <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-2">
+            <p className="text-xs font-bold text-[var(--md-on-surface)] mb-2">
               Color Táctico (Mapa y Hemiciclo)
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {COLOR_PRESETS.map((hex) => (
                 <button
                   key={hex}
                   type="button"
                   onClick={() => setColor(hex)}
                   aria-label={`Seleccionar color ${hex}`}
-                  className={`w-11 h-11 rounded-lg border-2 transition-transform ${
+                  className={`w-11 h-11 rounded-full border-2 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                     color === hex
-                      ? 'border-neutral-950 dark:border-white scale-105'
-                      : 'border-transparent'
+                      ? 'border-[var(--md-on-surface)] scale-110 ring-2 ring-[var(--md-surface)] ring-inset'
+                      : 'border-transparent hover:scale-105'
                   }`}
                   style={{ backgroundColor: hex }}
                 />
@@ -543,15 +545,15 @@ export const StartScreen: React.FC<StartScreenProps> = ({
           </div>
 
           {/* Starting Ideology Axis (6D) */}
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              <p className="text-xs font-bold text-[var(--md-on-surface)]">
                 3. Ejes Ideológicos de Partida (6 ejes)
               </p>
               <button
                 type="button"
                 onClick={() => setUseCustomAxes((v) => !v)}
-                className="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-[11px] font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className="min-h-[40px] px-3.5 rounded-full border border-[var(--md-outline)] text-[11px] font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition"
               >
                 {useCustomAxes
                   ? 'Usar selector rápido (1 eje)'
@@ -562,29 +564,32 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             {!useCustomAxes ? (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {IDEOLOGY_AXES_META.map((ax) => (
-                    <button
-                      key={ax.id}
-                      type="button"
-                      onClick={() => handleAxisQuickPick(ax.id, startingOrientation)}
-                      className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                        startingAxis === ax.id
-                          ? 'border-neutral-950 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800'
-                          : 'border-neutral-200 dark:border-neutral-800'
-                      }`}
-                    >
-                      {ax.label}
-                    </button>
-                  ))}
+                  {IDEOLOGY_AXES_META.map((ax) => {
+                    const active = startingAxis === ax.id;
+                    return (
+                      <button
+                        key={ax.id}
+                        type="button"
+                        onClick={() => handleAxisQuickPick(ax.id, startingOrientation)}
+                        className={`min-h-[44px] rounded-full border px-3 py-2 text-xs font-semibold md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
+                          active
+                            ? 'border-[var(--md-tertiary)] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)]'
+                            : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)]'
+                        }`}
+                      >
+                        {ax.label}
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => handleAxisQuickPick(startingAxis, -1)}
-                    className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-medium ${
+                    className={`min-h-[44px] rounded-2xl border px-3 py-2 text-xs font-medium md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                       startingOrientation === -1
-                        ? 'border-neutral-950 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800 font-semibold'
-                        : 'border-neutral-200 dark:border-neutral-800'
+                        ? 'border-[var(--md-tertiary)] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] font-semibold'
+                        : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] text-[var(--md-on-surface-variant)]'
                     }`}
                   >
                     {selectedAxisMeta.negLabel}
@@ -592,10 +597,10 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAxisQuickPick(startingAxis, 1)}
-                    className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-medium ${
+                    className={`min-h-[44px] rounded-2xl border px-3 py-2 text-xs font-medium md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                       startingOrientation === 1
-                        ? 'border-neutral-950 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800 font-semibold'
-                        : 'border-neutral-200 dark:border-neutral-800'
+                        ? 'border-[var(--md-tertiary)] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] font-semibold'
+                        : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] text-[var(--md-on-surface-variant)]'
                     }`}
                   >
                     {selectedAxisMeta.posLabel}
@@ -603,20 +608,20 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 </div>
               </>
             ) : (
-              <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 p-3 space-y-2.5">
-                <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+              <div className="rounded-2xl bg-[var(--md-surface-container-low)] p-4 space-y-3">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   Combina libremente los 6 ejes (-80 a +80) para perfilar tu posición inicial exacta frente a los rivales.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {IDEOLOGY_AXES_META.map((ax) => {
                     const val = customIdeology[ax.id];
                     return (
                       <div key={ax.id} className="space-y-1">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+                          <span className="font-semibold text-[var(--md-on-surface)]">
                             {ax.label}
                           </span>
-                          <span className="font-mono tabular-nums text-neutral-600 dark:text-neutral-300">
+                          <span className="font-mono tabular-nums text-[var(--md-tertiary)] font-semibold">
                             {val > 0 ? `+${val}` : val}
                           </span>
                         </div>
@@ -633,9 +638,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                               [ax.id]: Number(e.target.value),
                             }))
                           }
-                          className="w-full accent-neutral-900 dark:accent-neutral-100"
+                          className="w-full accent-[var(--md-tertiary)]"
                         />
-                        <div className="flex justify-between text-[10px] text-neutral-500 dark:text-neutral-400">
+                        <div className="flex justify-between text-[10px] text-[var(--md-on-surface-variant)]">
                           <span>{ax.negLabel.replace(' (-52)', '')}</span>
                           <span>{ax.posLabel.replace(' (+52)', '')}</span>
                         </div>
@@ -649,34 +654,37 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
           {/* Ground Zero (6 tactical options + custom region selector) */}
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+            <p className="text-xs font-bold text-[var(--md-on-surface)]">
               4. Ciudad / Región Cero (6 despliegues tácticos)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {GROUND_ZERO_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setGroundZeroType(opt.id)}
-                  className={`min-h-[48px] text-left rounded-lg border p-2.5 transition-colors ${
-                    groundZeroType === opt.id
-                      ? 'border-neutral-950 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800'
-                      : 'border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/40'
-                  }`}
-                >
-                  <p className="text-xs font-bold">{opt.title}</p>
-                  <p className="mt-0.5 text-[11px] font-mono text-neutral-600 dark:text-neutral-400">
-                    {opt.desc}
-                  </p>
-                </button>
-              ))}
+              {GROUND_ZERO_OPTIONS.map((opt) => {
+                const active = groundZeroType === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setGroundZeroType(opt.id)}
+                    className={`min-h-[52px] text-left rounded-2xl border p-3 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
+                      active
+                        ? 'border-[var(--md-tertiary)] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)]'
+                        : 'border-[var(--md-outline-variant)]/70 bg-[var(--md-surface-container-low)] hover:bg-[var(--md-surface-container)]'
+                    }`}
+                  >
+                    <p className="text-xs font-bold">{opt.title}</p>
+                    <p className="mt-0.5 text-[11px] font-mono opacity-80">
+                      {opt.desc}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
 
             {groundZeroType === 'custom' && (
               <div>
                 <label
                   htmlFor="custom-ground-zero"
-                  className="block text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 mb-1"
+                  className="block text-[11px] font-semibold text-[var(--md-on-surface-variant)] mb-1.5"
                 >
                   Selecciona distrito / estado / ciudad de inicio en {selectedCountry.name}
                 </label>
@@ -684,7 +692,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                   id="custom-ground-zero"
                   value={effectiveCustomRegionId}
                   onChange={(e) => setCustomRegionId(e.target.value)}
-                  className="w-full min-h-[44px] rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 px-3 text-xs font-medium"
+                  className="w-full min-h-[48px] rounded-2xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-4 text-xs font-medium text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]"
                 >
                   {selectedCountry.regions.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -698,7 +706,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
           <button
             type="submit"
-            className="w-full min-h-[48px] rounded-lg bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 text-sm font-bold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+            className="w-full min-h-[52px] rounded-full bg-[var(--md-tertiary)] text-[var(--md-on-tertiary)] text-sm font-bold inline-flex items-center justify-center gap-2 hover:opacity-90 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
           >
             <Play className="w-4 h-4" />
             <span>Comenzar Campaña en {selectedCountry.name}</span>
@@ -707,8 +715,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-4 sm:px-6 py-4">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
+      <footer className="border-t border-[var(--md-outline-variant)]/60 bg-[var(--md-surface-container-low)] px-4 sm:px-6 py-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--md-on-surface-variant)]">
           <p>
             Save Democracy by XivIoT · Obra ficticia sin afiliación política · Offline-first
           </p>
